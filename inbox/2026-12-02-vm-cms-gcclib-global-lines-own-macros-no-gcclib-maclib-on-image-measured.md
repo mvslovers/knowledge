@@ -1,9 +1,8 @@
 # CMS-370-GCCLIB: its GLOBAL MACLIB lines, its own macros, and no GCCLIB MACLIB on the VM/370 CE image
 
-Source: CMS spike MVS-2249, part MVS-2250/MVS-2258 (Paperclip). cc370 PR #962 (draft, `spike/vm-cms`, head `9d38eff`),
-`internals/vm-cms.md` section 4 ("Run: GCCLIB's own GLOBAL line"); document `macro-provenance` on MVS-2258.
-Platform: own throwaway container, image `rosspatterson/vm370:1.6.12`, 2026-12-01. Container result, not a stand
-result. QA (MVS-2258) checked the GLOBAL lines and the macro names against the public GCCLIB repository.
+Source: CMS spike. cc370 PR #962 (`spike/vm-cms`, commit `9d38eff`), `internals/vm-cms.md` section 4 ("Run: GCCLIB's
+own GLOBAL line"). Platform: own throwaway container, image `rosspatterson/vm370:1.6.12`, 2026-12-01. Container
+result, not a stand result.
 
 ## Finding
 
@@ -32,12 +31,9 @@ the second line and without GCCLIB's own library: `global maclib dmsgpi cmshrc c
   relocatability error (IFO217) on `USING CMSCRAB,R13`. They follow from the missing macros.
 - No statement that calls a CMS system macro was flagged: the five system libraries are enough for the CMS part.
 
-What `PDPPRLG`/`PDPEPIL` do is a different finding (MVS-2251): the GCCLIB prologue saves with `STM 14,12,12(13)`, loads
-the frame and calls `@DSTAKIN` through a V-constant; the epilogue branches to `@DSTAKOT`. The stack is built in the
-library (`DYNSTK`), not in the macro. `as370` assembles `pdptop.copy`, `pdpprlg.macro` and `pdpepil.macro` (taken from
-CMS-370-GCCLIB develop `8babe46`, public domain) unchanged.
-
 ## Not verified
+
+What `PDPPRLG` and `PDPEPIL` generate is not recorded in the repository at this commit and is not claimed here.
 
 Linking against GCCLIB (the `LOAD` side) is a separate finding: with `global txtlib gcclib` the references `@@CRT0`,
 `@DSTAKIN`, `@DSTAKOT` and `PUTS` resolve; without it `LOAD` lists them as undefined and ends with `Ready(00004);`.
