@@ -1,10 +1,9 @@
 # VM/370 CE: a binary TEXT deck gets through the card reader only after `devinit 00c ... sockdev ebcdic eof`; the default reader is ASCII
 
-Source: CMS spike MVS-2249, parts MVS-2250/MVS-2258 and MVS-2251/MVS-2254 (Paperclip). cc370 PR #962 (draft,
-`spike/vm-cms`, head `9d38eff`), `internals/vm-cms.md` section 8, "a binary TEXT deck through an EBCDIC reader".
-Platform: own throwaway container from `rosspatterson/vm370:1.6.12` (Spinhawk, CMS CE V1 R1.2), 2026-12-01. Container
-result, not a stand result. Repeated from the recipe by a second person (QA) with the same output, and with a
-30-card deck that does file I/O.
+Source: CMS spike. cc370 PR #962 (`spike/vm-cms`, commit `9d38eff`), `internals/vm-cms.md` section 8, "a binary TEXT
+deck through an EBCDIC reader". Platform: own throwaway container from `rosspatterson/vm370:1.6.12` (Spinhawk, CMS CE
+V1 R1.2), 2026-12-01. Container result, not a stand result. Repeated from the recipe by a second person with the same
+output, and with a 30-card deck that does file I/O.
 
 ## Finding
 
@@ -61,7 +60,6 @@ and `Ready(00004);`.
   cat hello.assemble; } | netcat ...`, then `readcard * *` takes the name from the `:READ` card (18 records for a
   17-line file).
 - CMS to host: the emulated punch must write raw bytes (the punch device bound with `ebcdic`); a punch that converts
-  to ASCII destroys binary cards (the raw mode was set with `devinit 00d <file> ebcdic` and a flush, per the MVS-2252
-  result). The raw punch file of `punch hello text a (noheader` was 13 cards: four banner cards,
+  to ASCII destroys binary cards (how the raw mode was set is not recorded in the repository). The raw punch file of `punch hello text a (noheader` was 13 cards: four banner cards,
   a `USERID` card, the 7 deck cards and a blank card.
 - In the run the reader had been started (`start c`) before the `devinit`; the opposite order was not recorded.
