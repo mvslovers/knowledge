@@ -1,8 +1,7 @@
 # TCP/IP instruction X'75' from CMS under CP: runs only on SDL Hyperion with both facilities enabled before the IPL; Spinhawk (VM/370 CE image) has no such opcode
 
-Source: CMS spike MVS-2249, part MVS-2253 (Paperclip), measurements M1 to M6 as recorded
-in cc370 PR #962 (draft, `spike/vm-cms`, head `9d38eff`), `internals/vm-cms.md` section 9. Logs `log-m1` to `log-m6` are
-kept with the records of the spike, not in the repository. M2, M3 and M4 were repeated by a second person from the
+Source: CMS spike, measurements M1 to M6 as recorded in cc370 PR #962 (`spike/vm-cms`, commit `9d38eff`),
+`internals/vm-cms.md` section 9. The logs `log-m1` to `log-m6` are not in the repository. M2, M3 and M4 were repeated by a second person from the
 recipe (same host interrupt, same guest `PROG 0001`, same console output for M4); M1, M5 and M6 were not repeated.
 Platform: throwaway containers, 2026-12-01. Container results, not stand results.
 
