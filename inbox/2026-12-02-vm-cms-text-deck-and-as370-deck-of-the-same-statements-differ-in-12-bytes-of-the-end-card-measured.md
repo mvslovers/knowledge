@@ -1,8 +1,7 @@
 # CMS `ASSEMBLE` TEXT deck and as370 deck of the same statements: byte-identical except 12 bytes of the END card
 
-Source: CMS spike MVS-2249, part MVS-2250/MVS-2258 (Paperclip). cc370 PR #962 (draft, `spike/vm-cms`, head `9d38eff`),
-`internals/vm-cms.md` section 3; QA re-measured it on MVS-2258 (own `as370` run on `hellox.assemble`: 560 bytes,
-identical to the attachment; `cmp -l | wc -l` = 12). Platform: own throwaway container, image
+Source: CMS spike. cc370 PR #962 (`spike/vm-cms`, commit `9d38eff`), `internals/vm-cms.md` section 3; the source
+`hellox.assemble` is in the repository under `internals/measurements/tools/cms/`. Platform: own throwaway container, image
 `rosspatterson/vm370:1.6.12` (CMS CE V1 R1.2), 2026-12-01; host side: cc370 `as370`/`file370`.
 
 ## Finding
@@ -41,5 +40,5 @@ macros, not of two assemblers on the same macro source.
 The `hellox` deck itself was not loaded. Two other as370 decks were: the deck from `cc370 -mcms` plus `as370` for a C
 `hello` (8 cards, 640 bytes) and a 30-card deck that opens a CMS file, writes three lines and reads them back. `LOAD`
 accepted both and the MODULEs ran (`Hello, world`; `fileio ok: 3 lines written and read back`). Cards came in through
-the EBCDIC reader (see the note on binary decks through the reader). Also in MVS-2252: `SYM` cards are invalid in this
+the EBCDIC reader (see the note on binary decks through the reader). Also (`cms-module-format.md`, loader card table): `SYM` cards are invalid in this
 release and are ignored.
