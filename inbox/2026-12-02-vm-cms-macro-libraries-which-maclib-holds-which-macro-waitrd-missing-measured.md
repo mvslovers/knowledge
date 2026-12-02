@@ -1,10 +1,9 @@
 # VM/370 CE CMS: which MACLIB holds which macro; WAITRD is in none of the 14
 
-Source: CMS spike MVS-2249, part MVS-2250/MVS-2258 (Paperclip). cc370 PR #962 (draft, branch `spike/vm-cms`,
-head `9d38eff`), `internals/vm-cms.md` section 4 and "Open questions" 3; document `macro-provenance` on MVS-2258.
-Platform: own throwaway container from the public image `rosspatterson/vm370:1.6.12` (CMS Community Edition V1 R1.2,
-user MAINTC), 2026-12-01. Container result, not a stand result. Raw data: attachment `cms-spike-logs-2258.tgz` on
-MVS-2258 (`maps/*.txt`, one `maclib map` per library), sha256 `c153ab02...`. The maps were counted again by QA (MVS-2258).
+Source: CMS spike. cc370 PR #962 (`spike/vm-cms`, commit `9d38eff`), `internals/vm-cms.md` section 4 and "Open
+questions" 3. Platform: own throwaway container from the public image `rosspatterson/vm370:1.6.12` (CMS Community
+Edition V1 R1.2, user MAINTC), 2026-12-01. Container result, not a stand result. The `maclib map` runs for CMSLIB,
+OSMACRO and DMSGPI are in `vm-cms.md`; the complete per-library map files are not in the repository.
 
 ## Finding
 
@@ -44,5 +43,5 @@ by a 4-byte error-return address. Two address constants, hence two relocation en
 
 ## Not in this note
 
-Licence and provenance of the IBM macro libraries: the spike makes no assessment and the board decides (MVS-2249).
-No macro text is quoted here or in the repository.
+Licence and provenance of the IBM macro libraries: no assessment is made here; see maclib370#10.
+No macro text is quoted here.
