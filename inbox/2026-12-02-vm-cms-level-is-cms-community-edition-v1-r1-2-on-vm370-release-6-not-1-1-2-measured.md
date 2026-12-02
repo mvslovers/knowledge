@@ -11,7 +11,7 @@ result and `internals/cms-module-format.md` (cc370 PR #963, head `df7b828`). cc3
 - The image is `rosspatterson/vm370:1.6.12`, pushed 2026-09-20T23:24:10Z, digest
   `sha256:4806c35af52214432b08e5dfa0d0434065e4301814202a978196dc8446d59439`. **1.6.12 is the version of the image,
   not of CMS.** The task text of the spike named "1.1.2"; the measurement says 1.2. The plugin sketch (MVS-2253, rev. 3)
-  still carries "CE 1.1.2" in one open question.
+  still carries "CE 1.1.2" twice (section 5 step 1, in the parenthesis on `READCARD`/`RECEIVE`, and in the open points).
 - All spike results are on this one level: the primer and macro provenance (MVS-2250), `-mcms` and Hello World
   (MVS-2251), the MODULE format (MVS-2252, which calls the base "VM/370 R6 Community Edition V1 R1.2") and the socket
   measurements (MVS-2253, emulator Spinhawk 3.13+H0782 in the image; Hyperion only where stated).
