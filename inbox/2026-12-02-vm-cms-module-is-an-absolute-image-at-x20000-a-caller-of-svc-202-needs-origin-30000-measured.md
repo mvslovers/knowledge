@@ -1,8 +1,7 @@
 # CMS MODULE: an absolute storage image at the address it was loaded at (X'20000'); a program that calls another MODULE must be loaded with `origin 30000`
 
-Source: CMS spike MVS-2249, parts MVS-2250/MVS-2258 and MVS-2252 (Paperclip). cc370 PR #962 (draft, `spike/vm-cms`,
-head `9d38eff`), `internals/vm-cms.md` sections 5 and 7; for the format: cc370 PR #963 (draft, `spike/cms-module`,
-head `df7b828`), `internals/cms-module-format.md` section 9. Platform: own throwaway container, image
+Source: CMS spike. cc370 PR #962 (`spike/vm-cms`, commit `9d38eff`), `internals/vm-cms.md` sections 5 and 7; for the
+format: cc370 PR #963 (`spike/cms-module`, commit `df7b828`), `internals/cms-module-format.md` sections 8 and 9. Platform: own throwaway container, image
 `rosspatterson/vm370:1.6.12` (CMS CE V1 R1.2), 2026-12-01. Container results, not stand results.
 
 ## Finding
@@ -40,13 +39,13 @@ The addresses (`0003016C`, `0003011C`) lie above X'30000'. The first attempt wit
 What exactly happened to the storage was not analysed; the reading "the caller is overwritten by the called module" is
 the manual's and the spike's, not a recorded dump.
 
-## Related (MVS-2252, from the result document)
+## Related (`internals/cms-module-format.md`, PR #963)
 
-- GENMOD rejects `RLDSAVE` on this release (`INVALID OPTION RLDSAVE`, RC 24): the MODULE carries **no relocation
+- Section 9: GENMOD rejects `RLDSAVE` on this release (`INVALID OPTION RLDSAVE`, RC 24): the MODULE carries **no relocation
   data**. A MODULE loaded at another address is another MODULE.
-- Entry point: `--entry`, else the first END-card address, else the first TXT address of the load; for `hello` the END
+- Section 8, the entry rule of the writer: `--entry`, else the first END-card address, else the first TXT address of the load; for `hello` the END
   address X'20018' wins.
-- Details of the record layout: `internals/cms-module-format.md` on PR #963, quoted there as `module:sequence`.
+- Details of the record layout: the same document.
 
 ## Not verified
 
