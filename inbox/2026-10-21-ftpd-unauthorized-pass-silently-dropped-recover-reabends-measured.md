@@ -1,6 +1,6 @@
 # FTPD (main 5f5734b, 1.3.0-DEV) without APF and without SVC 244: PASS is swallowed, not hung
 
-Source: Paperclip MVS-345 (follow-up to MVS-343), MVS/CE throwaway container on mvsdev, RAKF 2.0.0.
+Source: mvslovers/ftpd#258, MVS/CE throwaway container, RAKF 2.0.0.
 Container result, not a stand result. Date 2026-10-21.
 
 ## Setup
@@ -26,7 +26,7 @@ Container result, not a stand result. Date 2026-10-21.
 
 ## Why (source read, libc370 src/mvs/racf, ftpd#ses.c)
 - `racf_login()` (raclogin.c) does `MODESET KEY=ZERO,MODE=SUP` unless TESTAUTH says supervisor state: an
-  unauthorized caller gets S047, not an error code (MVS-343: INTC 006B).
+  unauthorized caller gets S047, not an error code.
 - The command runs under `try(ftpd_run_command ...)` (ftpd#ses.c:667). The abend is caught and
   `try(ftpd_session_recover ...)` (ftpd#ses.c:675) runs. Its step 1 is `racf_set_acee(stc_acee)` (ftpd#ses.c:429),
   and `racf_set_acee()` (racsacee.c) also does `MODESET KEY=ZERO,MODE=SUP` -> S047 again, inside the recovery.
