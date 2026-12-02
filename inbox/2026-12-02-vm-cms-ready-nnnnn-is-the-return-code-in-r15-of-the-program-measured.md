@@ -1,8 +1,8 @@
 # CMS: `Ready(nnnnn);` shows the return code, which for a program is R15 at its return; `Ready;` means 0
 
-Source: CMS spike MVS-2249, part MVS-2250/MVS-2258 (Paperclip). cc370 PR #962 (draft, `spike/vm-cms`, head `9d38eff`),
-`internals/vm-cms.md` sections 2, 5, 7 and 10. Platform: own throwaway container, image `rosspatterson/vm370:1.6.12`
-(CMS CE V1 R1.2), 2026-12-01. Container result, not a stand result. QA checked the excerpts against the raw logs.
+Source: CMS spike. cc370 PR #962 (`spike/vm-cms`, commit `9d38eff`), `internals/vm-cms.md` sections 2, 5, 7 and 10.
+Platform: own throwaway container, image `rosspatterson/vm370:1.6.12` (CMS CE V1 R1.2), 2026-12-01. Container result,
+not a stand result.
 
 ## Finding
 
@@ -37,8 +37,8 @@ Source: CMS spike MVS-2249, part MVS-2250/MVS-2258 (Paperclip). cc370 PR #962 (d
 ## Use by a test driver (design only, nothing built)
 
 Read the last line after a command: `Ready;` is RC 0, `Ready(nnnnn);` is RC nnnnn, a `DMSITP14nT`/`DMSABN...` message
-is an error without RC. Process exit codes are 8 bits, `Ready(nnnnn);` has up to five digits; a driver has to decide
-how to map them (MVS-2253, plugin sketch).
+is an error without RC. Process exit codes are 8 bits, `Ready(nnnnn);` has up to five digits; how a driver maps them is not
+decided.
 
 ## Not verified
 
