@@ -430,7 +430,7 @@ system that has no `SYS1.PASSWORD`. Not reproducible afterwards under controlled
 variation of job name, job description, SMPCNTL content and submission path. No
 root cause, therefore no document — recorded here so the observation is not lost.
 
-## 2026-11-02 — weekly inbox run (MVS-1454): FTPD recovery, FTPD 1.3.0 upgrade, RAKF without tables, SRC/MAC collisions, LNKLST and SYSDA placement
+## 2026-11-02 — weekly inbox run: FTPD recovery, FTPD 1.3.0 upgrade, RAKF without tables, SRC/MAC collisions, LNKLST and SYSDA placement
 
 Sources: five inbox items of 2026-10-21 to 2026-11-01, all measured in throwaway
 containers (TK5 image of 2026-10-18, MVS/CE 3.0.0). Claims were checked against the
@@ -476,7 +476,7 @@ Left in the inbox, unchanged: `2026-10-17-eco0004-ieavsy50-pending-measurement.m
 `2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` (two side claims without
 public source or output).
 
-## 2026-11-09 — weekly inbox run (MVS-1860): ISPF split screen and VGET/VPUT, freed subpool 1, PTS REJECT indicator
+## 2026-11-09 — weekly inbox run: ISPF split screen and VGET/VPUT, freed subpool 1, PTS REJECT indicator
 
 Stacked on the open PR for the 2026-11-02 run (branch `ingest-1454-weekly`), so that no
 ID is used twice. Five new inbox items of 2026-11-04 to 2026-11-06. The measured items
@@ -520,7 +520,7 @@ Left in the inbox:
   so no claim could be checked against output.
 - The three older files of the 2026-11-02 run, unchanged for the same reasons.
 
-## 2026-11-16 — weekly inbox run (MVS-2042): Wally ISPF Help key, PF keys per application, SELECT CMD cut
+## 2026-11-16 — weekly inbox run: Wally ISPF Help key, PF keys per application, SELECT CMD cut
 
 Stacked on the open PR for the 2026-11-09 run (branch `ingest-1860-weekly`, itself stacked
 on `ingest-1454-weekly`), so that no ID is used twice. Two new inbox items of 2026-11-11
@@ -559,6 +559,58 @@ Left in the inbox, unchanged:
   be checked against output.
 - `2026-11-06-smp4-pts-reject-indicator-restore-reapply-measured.md` — the trimmed remainder
   (see the 2026-11-09 entry).
+- `2026-10-17-eco0004-ieavsy50-pending-measurement.md`,
+  `2026-10-19-smp4-messungen-aus-root-claude-md.md`,
+  `2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` — unchanged, same reasons as in
+  the 2026-11-02 entry.
+
+## 2026-12-07 — weekly inbox run: VM/370 CE and CMS (new `mvs/vm-cms/` area)
+
+Stacked on the open PR for the 2026-11-16 run (branch `ingest-2042-weekly`, itself stacked
+on `ingest-1860-weekly` and `ingest-1454-weekly`), so that no ID is used twice. Eight new
+inbox items of 2026-12-02, all from the cc370 CMS spike (`internals/vm-cms.md`, cc370 PR
+#962 commit `9d38eff`; `internals/cms-module-format.md`, cc370 PR #963 commit `df7b828`).
+Every claim was checked against those two documents. None of the container runs was repeated
+for this ingest; each document says so in `sources:`.
+
+Rule change, for the board: VM/370 is a new platform. `vm370` is added to the platform enum
+of `tools/kb-lint.py` and to `CLAUDE.md` §1.4 and §4, and `mvs/vm-cms/` (ID prefix
+`MVS-CMS`) is added to the §3 tree. Separate commit, so it can be taken or dropped on its own.
+
+Created:
+
+- **`MVS-CMS-0001`** — the CMS level is Community Edition V1 R1.2; the image tag 1.6.12 names
+  the image, not CMS.
+- **`MVS-CMS-0002`** — `Ready;` / `Ready(nnnnn);` is the return code in R15 of the program.
+- **`MVS-CMS-0003`** — a MODULE is an absolute image at X'20000'; a caller of another MODULE
+  needs `origin 30000`.
+- **`MVS-CMS-0004`** — which MACLIB holds which macro; WAITRD is in none of the 14.
+- **`MVS-CMS-0005`** — GCCLIB's GLOBAL lines, its own macros, and no GCCLIB MACLIB on the image.
+- **`MVS-CMS-0006`** — the CMS `ASSEMBLE` deck and the `as370` deck of the same statements
+  differ only in 12 bytes of the END card.
+- **`MVS-CMS-0007`** — a binary TEXT deck reaches CMS only through an EBCDIC reader
+  (`devinit 00c ... sockdev ebcdic eof`).
+- **`MVS-CMS-0008`** — X'75' under CP: only SDL Hyperion with both TCPIP facilities enabled
+  before the IPL; Spinhawk lacks the opcode.
+
+Changed: `MVS-TCP-0001`, `0004`, `0005`, `0007` (`related:` only, → `MVS-CMS-0008`).
+Also changed, a scrub and no content change: internal tracker ids removed from `ECO-0020`,
+`MVS-SMP-0014`, `MVS-SMP-0015`, `MVS-DASD-0003` and from three headings of this log
+(policy of knowledge PR #15).
+
+No conflicts raised. The existing X'75' documents (`MVS-TCP-0001`, `0004`, `0005`, `0007`)
+agree with `MVS-CMS-0008`; the M5 restart result there holds for a build that contains
+hyperion#885, as `MVS-TCP-0005` says.
+
+Left out of the documents, because the sources do not carry them: the image digest and push
+time, the remark that an earlier planning text said 1.1.2, and the TSOMAC column of the
+macro table of the inbox note.
+
+Left in the inbox, unchanged:
+
+- `2026-11-06-wally-ispf-dynamic-area-attributes-measured.md` and
+  `2026-11-06-smp4-pts-reject-indicator-restore-reapply-measured.md` — same reasons as in
+  the 2026-11-16 entry.
 - `2026-10-17-eco0004-ieavsy50-pending-measurement.md`,
   `2026-10-19-smp4-messungen-aus-root-claude-md.md`,
   `2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` — unchanged, same reasons as in
