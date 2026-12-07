@@ -4,7 +4,7 @@ title: On a fresh TK5, copying a new member into SYS1.PARMLIB abends SD37 (IEC03
 status: tested
 platform: [mvs38j]
 sources:
-  - "QA acceptance run of FTPD 1.3.0, fresh TK5 throwaway container, 2026-10-22 (Paperclip MVS-20, ftpd#283 to #287): IEBGENER copy of FTPDPRM0 into SYS1.PARMLIB, IEBCOPY compress, repeat copy, private PARMLIB (as reported in the inbox note; job numbers belong to that container)"
+  - "QA acceptance run of FTPD 1.3.0, fresh TK5 throwaway container, 2026-10-22 (ftpd#283 to #287): IEBGENER copy of FTPDPRM0 into SYS1.PARMLIB, IEBCOPY compress, repeat copy, private PARMLIB (as reported in the inbox note; job numbers belong to that container)"
   - "ftpd docs/installation.md at origin/main 5afc39a, section 'Which PARMLIB': 'SD37 is the system's out-of-space abend: the member did not fit'"
   - "postmortems/PM-2026-003: IEC031I D37-04,IFG0554T read as space exhausted without a secondary extent"
 verified_on: 2026-10-22

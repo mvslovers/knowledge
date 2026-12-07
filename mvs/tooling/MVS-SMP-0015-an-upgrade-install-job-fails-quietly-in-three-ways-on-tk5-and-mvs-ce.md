@@ -4,7 +4,7 @@ title: The install job of an upgrade (FTPD 1.2.0 to 1.3.0) on TK5 and MVS/CE —
 status: tested
 platform: [mvs38j]
 sources:
-  - "QA acceptance run of FTPD 1.3.0 (FMID TFTP130, deletes TFTP120), release candidate 6b6367d (rc2 and rc3 builds of the same commit), installed through SMP from the candidate's artefacts following ftpd docs/installation.md (Paperclip MVS-20, ftpd#283 to #287); fresh throwaway containers 2026-10-22 on TK5 (image with FTPD 1.2.0 / TFTP120 SMP-installed) and MVS/CE (image with an FTPD 1.2.0 that SMP never saw); job numbers restart in every container and belong to their run only"
+  - "QA acceptance run of FTPD 1.3.0 (FMID TFTP130, deletes TFTP120), release candidate 6b6367d (rc2 and rc3 builds of the same commit), installed through SMP from the candidate's artefacts following ftpd docs/installation.md (ftpd#283 to #287); fresh throwaway containers 2026-10-22 on TK5 (image with FTPD 1.2.0 / TFTP120 SMP-installed) and MVS/CE (image with an FTPD 1.2.0 that SMP never saw); job numbers restart in every container and belong to their run only"
   - "ftpd docs/installation.md at origin/main 5afc39a: the MVS/CE passage on the member FTPD in SYS2.PROCLIB (STEPLIB MVSLOVER.FTPD.LOADLIB of the image's 1.2.0)"
 verified_on: 2026-10-22
 verified_platforms: ["TK5 (image with SMP-installed FTPD 1.2.0)", "MVS/CE 3.0.0 (image FTPD 1.2.0 outside SMP)"]
