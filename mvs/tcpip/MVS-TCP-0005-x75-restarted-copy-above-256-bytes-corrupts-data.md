@@ -11,7 +11,7 @@ sources:
 verified_on: 2026-10-20
 applies_to: [libc370, ftpd, mvsmf]
 tags: [hercules, x75, send, recv, restart, 256-byte-segment, pgrlse, page-fault, corruption, hyperion-884, hyperion-885, libc370-154, libc370-160, tst75sst]
-related: [MVS-TCP-0001, MVS-TCP-0006]
+related: [MVS-TCP-0001, MVS-TCP-0006, MVS-CMS-0008]
 ---
 
 ## The claim

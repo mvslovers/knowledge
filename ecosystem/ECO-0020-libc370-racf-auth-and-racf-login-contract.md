@@ -10,7 +10,7 @@ sources:
   - "RAKF v2.0.0 (commit 019acf4): SRCLIB/ICHSFR00.hlasm, label RACHCHK (WORKNLOG from ACHKLOGS), the ENTYWARN and ENTYFAIL paths, WTOUNKN"
   - "MVS/CE throwaway container, 2026-10-21 (container-local): small libc370 2.25.1 probe programs (racf_get_acee, racf_auth, racf_login) linked AC(0) and AC(1), run from a load library that is not on the APF list and, as a control, from SYS2.LINKLIB; RAKF 2.0.0 installed from the release deck"
   - "MVS/CE throwaway container, 2026-10-21: FTPD 1.2.0 started in the same non-APF state (APF SETUP FAILED RC=4), client session timed against it"
-  - "MVS/CE throwaway container, 2026-10-21 (Paperclip MVS-345, as reported in the inbox note; job numbers not applicable): FTPD main 5f5734b (1.3.0-DEV) in the same state with a non-APF STEPLIB and SVC244 READ removed for STCGROUP, client session timed; control run with the permission restored"
+  - "MVS/CE throwaway container, 2026-10-21 (as reported in the inbox note; job numbers not applicable): FTPD main 5f5734b (1.3.0-DEV) in the same state with a non-APF STEPLIB and SVC244 READ removed for STCGROUP, client session timed; control run with the permission restored"
   - "ftpd 5f5734b, src/ftpd#ses.c: ftpd_session_recover step 1 racf_set_acee (line 429), try(ftpd_run_command) (667), try(ftpd_session_recover) (675), FTPD071E after FTPD_MAX_RECOVER = 3 (include/ftpd.h:83); libc370 origin/main 77b83ef, src/mvs/racf/racsacee.c (TESTAUTH, then MODESET KEY=ZERO,MODE=SUP); ftpd e039c02 (fix for ftpd#258, merged as PR #259)"
 verified_on: 2026-10-21
 applies_to: [libc370, ftpd, mvsmf, httpd]

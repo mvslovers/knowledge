@@ -10,7 +10,7 @@ sources:
 verified_on: 2026-10-19
 applies_to: [libc370, ftpd, httpd, mvsmf]
 tags: [hercules, x75, map32, find-slot, slot-leak, heap-corruption, sigabrt, tst75slt, emulator-crash]
-related: [MVS-TCP-0001]
+related: [MVS-TCP-0001, MVS-CMS-0008]
 ---
 
 ## The claim
