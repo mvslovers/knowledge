@@ -42,7 +42,7 @@ _spec.loader.exec_module(kb_index)
 
 as_list = kb_index.as_list
 
-PLATFORMS = {"mvs38j", "zos", "both"}
+PLATFORMS = {"mvs38j", "zos", "both", "vm370"}
 STATUSES = set(kb_index.STATUS_ORDER)
 STALE_DAYS = 365
 

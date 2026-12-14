@@ -10,7 +10,7 @@ sources:
 verified_on: 2026-10-22
 applies_to: [libc370, ftpd, httpd, mvsmf]
 tags: [hercules, x75, tcpip, dyn75, ezasoket, socket, map32, ccom, find-slot, talk, r0-restart, hyperion]
-related: [MVS-TCP-0002, MVS-TCP-0003, MVS-TCP-0004, MVS-TCP-0005, MVS-TCP-0006, MVS-TCP-0007, MVS-TCP-0008, ECO-0010]
+related: [MVS-TCP-0002, MVS-TCP-0003, MVS-TCP-0004, MVS-TCP-0005, MVS-TCP-0006, MVS-TCP-0007, MVS-TCP-0008, ECO-0010, MVS-CMS-0008]
 ---
 
 ## The claim

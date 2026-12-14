@@ -41,7 +41,7 @@ Concrete and testable. If one of these stops being true, the KB is broken.
 3. **Stay clean.** Contradictions, duplicates, and stale entries surface on ingest
    instead of sitting quietly next to each other for two years.
 4. **Stay honest under platform drift.** Every claim states whether it applies to
-   MVS 3.8j, z/OS, or both. This is the single most common source of wrong answers.
+   MVS 3.8j, z/OS, both, or VM/370. This is the single most common source of wrong answers.
 5. **Be portable.** Every project repo can consume the KB without copying it.
 
 ---
@@ -74,7 +74,8 @@ knowledge/
 │   ├── tcpip/             EZASOKET, TCP/IP for MVS API, socket semantics
 │   ├── encoding/          EBCDIC codepages, CP037 vs IBM-1047, translation tables
 │   ├── languages/         HLASM idioms, C on MVS, linkage conventions
-│   └── tooling/           AMASPZAP, IEBCOPY, SMP/E, linkage editor, compilers
+│   ├── tooling/           AMASPZAP, IEBCOPY, SMP/E, linkage editor, compilers
+│   └── vm-cms/            VM/370 CE: CMS commands, MODULE/TEXT files, CP spool, sockets under CP
 ├── projects/              ← one dir per repo. THIN. deep detail stays in the repo.
 │   └── <project>/
 │       ├── OVERVIEW.md    what it is, who uses it, where the code lives
@@ -117,7 +118,7 @@ Front matter is mandatory for everything outside `inbox/`:
 id: MVS-SSI-0003
 title: SSCVT chain traversal and JESCT anchoring
 status: source            # see §6
-platform: [mvs38j]        # mvs38j | zos | both — DO NOT OMIT
+platform: [mvs38j]        # mvs38j | zos | both | vm370 — DO NOT OMIT
 sources:
   - "JES2 source: HASPSSSM, label SSVTSCAN"
   - "GC28-1150 MVS/XA SPL: System Macros and Facilities, 4-12"

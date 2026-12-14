@@ -429,3 +429,189 @@ GIVEN` on three consecutive APPLY jobs (JOB01080, JOB01081, JOB01083) on a
 system that has no `SYS1.PASSWORD`. Not reproducible afterwards under controlled
 variation of job name, job description, SMPCNTL content and submission path. No
 root cause, therefore no document — recorded here so the observation is not lost.
+
+## 2026-11-02 — weekly inbox run: FTPD recovery, FTPD 1.3.0 upgrade, RAKF without tables, SRC/MAC collisions, LNKLST and SYSDA placement
+
+Sources: five inbox items of 2026-10-21 to 2026-11-01, all measured in throwaway
+containers (TK5 image of 2026-10-18, MVS/CE 3.0.0). Claims were checked against the
+sources the items cite: RAKF `ICHSFR00` / `ICHSEC00` at 4093978 and 019acf4, libc370
+and ftpd source at origin/main, ftpd `docs/installation.md` at 5afc39a, and the fix
+commit for the silent PASS (ftpd#258, PR #259, e039c02).
+
+Created:
+
+- **`MVS-SEC-0013`** — old RAKF without valid tables lets every `racf_login` and
+  `racf_auth` through as STC/STCGROUP; RAKF 2.0.0 does not start.
+- **`MVS-SMP-0015`** — the install job of an upgrade fails quietly in three ways
+  (return codes that mislead, allocation order, stale XMIT).
+- **`MVS-SMP-0016`** — `++SRC` named like a `MOD` is assembled, `++MAC` named like a
+  `MAC` is skipped.
+- **`MVS-DASD-0003`** — `SYS1.PARMLIB` full on TK5, SD37 (D37-04) on the first new
+  member.
+- **`MVS-DASD-0004`** — where `UNIT=SYSDA` without `VOL=SER` lands; SMP4 has no DDDEFs.
+- **`MVS-LNK-0006`** — LNKLST library: master catalog or volser, volume online at IPL.
+
+Changed: `ECO-0020` (traced why an unauthorized `PASS` is silent in FTPD: 240 s
+silence, 421 after 303 s, `FTPD071E` after three; the former "not established"
+bullet replaced; the `racf_set_acee()` MODESET path recorded as source only),
+`MVS-SEC-0011` (missing members behave like invalid ones), `MVS-SMP-0008` and
+`MVS-SMP-0014` (a second product, FTPD 1.3.0), and the `related` lists of
+`MVS-SEC-0009`, `MVS-SEC-0010`, `MVS-SMP-0002`, `MVS-SMP-0006`, `MVS-SMP-0007`,
+`MVS-SMP-0011`, `MVS-LNK-0001`, `MVS-DASD-0001`, `PM-2026-003` and `ECO-0007`
+(reciprocal links).
+
+No conflicts raised; nothing contradicted an existing document. One reading was not
+adopted: the FTPD 1.3.0 item glosses `D37-04` as "the directory of the PDS is full".
+`PM-2026-003` and ftpd's installation guide read `SD37` as out of space, and a compress
+does not add directory blocks; `MVS-DASD-0003` records the measured abend and both
+cures and marks the cause `[assumed]`.
+
+Dropped from the items, not recorded: the port number and the PASV remark of the FTPD
+1.3.0 item (a port of a private test setup), and a BREXX/370 space estimate taken as a
+measurement (kept only as "calculated, not measured").
+
+Left in the inbox, unchanged: `2026-10-17-eco0004-ieavsy50-pending-measurement.md`
+(reading of IBM source, measurement pending), `2026-10-19-smp4-messungen-…`
+(volser/orphan claims not verifiable from the cited sources) and
+`2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` (two side claims without
+public source or output).
+
+## 2026-11-09 — weekly inbox run: ISPF split screen and VGET/VPUT, freed subpool 1, PTS REJECT indicator
+
+Stacked on the open PR for the 2026-11-02 run (branch `ingest-1454-weekly`), so that no
+ID is used twice. Five new inbox items of 2026-11-04 to 2026-11-06. The measured items
+cite raw result files in `mvslovers/usermods` (branch `zmg0003/ispf-test`); each row was
+read back from them. The SMP item was reproduced on two fresh TK5 containers (digest
+`sha256:2e4210c4…c14c6`).
+
+Created:
+
+- **`MVS-TSO-0006`** — ISPF logical screens share one ECT; `ECTIOWA` is per screen,
+  `ECTENVBK` is not; two live BREXX/370 dialogs lose input.
+- **`MVS-TSO-0007`** — `VGET` after `VPUT` without `DISPLAY` fetches or not, RC 0
+  either way (4 measured cases; the length pattern is marked `[assumed]`).
+- **`MVS-SUP-0003`** — reading a freed 36,864-byte subpool 1 area abends S0C4-11.
+- **`MVS-SMP-0017`** — the PTS SYSTEM `REJECT` indicator decides whether RESTORE deletes
+  the SYSMOD from SMPPTS; `DEL SYS REJECT` syntax (reproduced 2026-11-09).
+
+Changed: `MVS-SMP-0013` (the syntax for `REJECT` is established; `PURGE` still is not),
+`MVS-SMP-0005` (pointer to `MVS-SMP-0017`), and the `related:` lists of `MVS-TSO-0003`
+and `MVS-SUP-0002` (reciprocal links).
+
+No conflicts raised. Existing documents were extended, none contradicted:
+`MVS-TSO-0003` records the stale `ECTENVBK` after a normal exit, `MVS-TSO-0006` adds
+the ISPF case and the attention case; `MVS-SMP-0013` said the syntax was not
+established, `MVS-SMP-0017` supplies it for `REJECT`.
+
+Dropped from the items, not recorded as fact: the cross-screen TCB-reuse claim and the
+"PA1 gave READY at a CLIST READ" claim of the ISPF split-screen item, and the design
+history of `IKJCT441`'s owner word in the subpool 1 item (neither is in a public source).
+The manual quotation in the SMP item was not checked against the manual and appears in
+`MVS-SMP-0017` only as reported.
+
+Left in the inbox:
+
+- `2026-11-06-smp4-pts-reject-indicator-restore-reapply-measured.md` — trimmed to the
+  part not reproduced (ZMG0003 specifics, MVS/CE `HMA3022`, the SUP form, instrument
+  errors; the raw output is in scratchpads and will not last).
+- `2026-11-06-wally-ispf-dynamic-area-attributes-measured.md` — unchanged. The data
+  stream decoding is the whole evidence, and its probe commit is not in the cited project
+  (the other commit shows only the panel and the program that use the area attributes),
+  so no claim could be checked against output.
+- The three older files of the 2026-11-02 run, unchanged for the same reasons.
+
+## 2026-11-16 — weekly inbox run: Wally ISPF Help key, PF keys per application, SELECT CMD cut
+
+Stacked on the open PR for the 2026-11-09 run (branch `ingest-1860-weekly`, itself stacked
+on `ingest-1454-weekly`), so that no ID is used twice. Two new inbox items of 2026-11-11
+and 2026-11-12, both from the SDSF clone project. Their claims were run again in a
+throwaway MVS/CE container with mbt's TSO test driver (Wally ISPF V2.2.000, user IBMUSER);
+the documents state what was reproduced and what was not.
+
+Created:
+
+- **`MVS-TSO-0008`** — the Help key shows the `.HELP` panel and nothing more (ZSEL, ZCONT,
+  ZUP, ZHTOP, ZHINDEX not evaluated); without `.HELP` it returns to the dialog with RC 0
+  and `.PFKEY`.
+- **`MVS-TSO-0009`** — `ZPFnn` is stored per application ID; `PFK()` in a panel returns the
+  default keys only; `KEYS` in a command field not named ZCMD reaches the dialog.
+- **`MVS-TSO-0010`** — `SELECT CMD(%name parm)` drops the last character of `parm`
+  (four call forms measured).
+
+No conflicts raised. Nothing existing was contradicted; the ISPF items `MVS-TSO-0006` and
+`MVS-TSO-0007` cover other ISPF behaviour.
+
+Not reproduced, so recorded as reported (`assumed`) or left out:
+
+- The TK5 tutorial driver (`LBTUTOR`, `ISPTUTOR`) and its key behaviour: the MVS/CE image
+  has no such member and no TK5 container was started. Kept in `MVS-TSO-0008` only as
+  a report.
+- SDSF's own behaviour (PF7 showing SDSF's help, Help-key detection by `VCOPY`): SDSF was
+  not run.
+- The "255 bytes" padding of `ZPFnn` by length: seen only through a cut record.
+- The inbox claim that ZVERB is blank after PF3: one run gave `END`, two gave blanks;
+  `MVS-TSO-0008` says it is not established.
+
+Left in the inbox, unchanged:
+
+- `2026-11-06-wally-ispf-dynamic-area-attributes-measured.md` — the 3270 data stream decoding
+  is the whole evidence and its probe commit is not in the cited project; nothing could
+  be checked against output.
+- `2026-11-06-smp4-pts-reject-indicator-restore-reapply-measured.md` — the trimmed remainder
+  (see the 2026-11-09 entry).
+- `2026-10-17-eco0004-ieavsy50-pending-measurement.md`,
+  `2026-10-19-smp4-messungen-aus-root-claude-md.md`,
+  `2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` — unchanged, same reasons as in
+  the 2026-11-02 entry.
+
+## 2026-12-07 — weekly inbox run: VM/370 CE and CMS (new `mvs/vm-cms/` area)
+
+Stacked on the open PR for the 2026-11-16 run (branch `ingest-2042-weekly`, itself stacked
+on `ingest-1860-weekly` and `ingest-1454-weekly`), so that no ID is used twice. Eight new
+inbox items of 2026-12-02, all from the cc370 CMS spike (`internals/vm-cms.md`, cc370 PR
+#962 commit `9d38eff`; `internals/cms-module-format.md`, cc370 PR #963 commit `df7b828`).
+Every claim was checked against those two documents. None of the container runs was repeated
+for this ingest; each document says so in `sources:`.
+
+Rule change, for the board: VM/370 is a new platform. `vm370` is added to the platform enum
+of `tools/kb-lint.py` and to `CLAUDE.md` §1.4 and §4, and `mvs/vm-cms/` (ID prefix
+`MVS-CMS`) is added to the §3 tree. Separate commit, so it can be taken or dropped on its own.
+
+Created:
+
+- **`MVS-CMS-0001`** — the CMS level is Community Edition V1 R1.2; the image tag 1.6.12 names
+  the image, not CMS.
+- **`MVS-CMS-0002`** — `Ready;` / `Ready(nnnnn);` is the return code in R15 of the program.
+- **`MVS-CMS-0003`** — a MODULE is an absolute image at X'20000'; a caller of another MODULE
+  needs `origin 30000`.
+- **`MVS-CMS-0004`** — which MACLIB holds which macro; WAITRD is in none of the 14.
+- **`MVS-CMS-0005`** — GCCLIB's GLOBAL lines, its own macros, and no GCCLIB MACLIB on the image.
+- **`MVS-CMS-0006`** — the CMS `ASSEMBLE` deck and the `as370` deck of the same statements
+  differ only in 12 bytes of the END card.
+- **`MVS-CMS-0007`** — a binary TEXT deck reaches CMS only through an EBCDIC reader
+  (`devinit 00c ... sockdev ebcdic eof`).
+- **`MVS-CMS-0008`** — X'75' under CP: only SDL Hyperion with both TCPIP facilities enabled
+  before the IPL; Spinhawk lacks the opcode.
+
+Changed: `MVS-TCP-0001`, `0004`, `0005`, `0007` (`related:` only, → `MVS-CMS-0008`).
+Also changed, a scrub and no content change: internal tracker ids removed from `ECO-0020`,
+`MVS-SMP-0014`, `MVS-SMP-0015`, `MVS-DASD-0003` and from three headings of this log
+(policy of knowledge PR #15).
+
+No conflicts raised. The existing X'75' documents (`MVS-TCP-0001`, `0004`, `0005`, `0007`)
+agree with `MVS-CMS-0008`; the M5 restart result there holds for a build that contains
+hyperion#885, as `MVS-TCP-0005` says.
+
+Left out of the documents, because the sources do not carry them: the image digest and push
+time, the remark that an earlier planning text said 1.1.2, and the TSOMAC column of the
+macro table of the inbox note.
+
+Left in the inbox, unchanged:
+
+- `2026-11-06-wally-ispf-dynamic-area-attributes-measured.md` and
+  `2026-11-06-smp4-pts-reject-indicator-restore-reapply-measured.md` — same reasons as in
+  the 2026-11-16 entry.
+- `2026-10-17-eco0004-ieavsy50-pending-measurement.md`,
+  `2026-10-19-smp4-messungen-aus-root-claude-md.md`,
+  `2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` — unchanged, same reasons as in
+  the 2026-11-02 entry.

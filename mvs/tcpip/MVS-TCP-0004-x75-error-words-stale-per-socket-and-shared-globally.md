@@ -12,7 +12,7 @@ sources:
 verified_on: 2026-10-20
 applies_to: [libc370]
 tags: [hercules, x75, errno, geterror, geterrors, cerr, cerrgen, stale-error, select, socket, tst75err, hyperion-894]
-related: [MVS-TCP-0001, MVS-TCP-0002, MVS-TCP-0003]
+related: [MVS-TCP-0001, MVS-TCP-0002, MVS-TCP-0003, MVS-CMS-0008]
 ---
 
 ## The claim
