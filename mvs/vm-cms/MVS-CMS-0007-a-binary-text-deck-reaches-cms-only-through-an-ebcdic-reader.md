@@ -9,7 +9,7 @@ sources:
 verified_on: 2026-12-01
 applies_to: [cc370, mbt]
 tags: [vm370, cms, card-reader, devinit, sockdev, ebcdic, ascii, readcard, text-deck, userid, punch, hercules]
-related: [MVS-CMS-0005, MVS-CMS-0006]
+related: [MVS-CMS-0005, MVS-CMS-0006, MVS-CMS-0009]
 ---
 
 ## The claim
