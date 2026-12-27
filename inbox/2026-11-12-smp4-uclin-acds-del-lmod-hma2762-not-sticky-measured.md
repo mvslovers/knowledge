@@ -1,6 +1,6 @@
 # SMP 4: `DEL LMOD` under `UCLIN ACDS` gives HMA2762 and RC 08, and does not stop the statements after it
 
-Date: 2026-11-12. Source: sdsf session (mvslovers/sdsf, removal steps of
+Date: 2026-11-12. Source: project sdsf (mvslovers/sdsf, removal steps of
 `docs/installation.md`), measured in a throwaway TK5 container (HMASMP LVL
 04.48), jobs JOB00051 and JOB00059.
 
