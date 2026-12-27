@@ -11,7 +11,7 @@ sources:
 verified_on: 2026-12-01
 applies_to: [cc370, mbt]
 tags: [vm370, cms, module, genmod, load, origin, svc202, plist, eplist, rldsave, relocation]
-related: [MVS-CMS-0001, MVS-CMS-0002]
+related: [MVS-CMS-0001, MVS-CMS-0002, MVS-CMS-0010]
 ---
 
 ## The claim

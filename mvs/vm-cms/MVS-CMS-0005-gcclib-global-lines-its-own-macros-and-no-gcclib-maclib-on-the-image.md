@@ -10,7 +10,7 @@ sources:
 verified_on: 2026-12-01
 applies_to: [cc370, libc370]
 tags: [vm370, cms, gcclib, global, maclib, txtlib, pdpprlg, pdpepil, cmscrab, ifo078, assemble]
-related: [MVS-CMS-0004, MVS-CMS-0007]
+related: [MVS-CMS-0004, MVS-CMS-0007, MVS-CMS-0009]
 ---
 
 ## The claim

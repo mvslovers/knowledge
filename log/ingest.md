@@ -615,3 +615,53 @@ Left in the inbox, unchanged:
   `2026-10-19-smp4-messungen-aus-root-claude-md.md`,
   `2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` — unchanged, same reasons as in
   the 2026-11-02 entry.
+
+## 2026-12-22 — weekly inbox run: CMS LOAD (library phase, placement, weak externals, pseudo-registers)
+
+Sources: four inbox items of 2026-12-02, all from cc370 PR #990 (merge commit `957b63d`,
+`internals/cms-module-format.md`, `ld370` CMS MODULE writer). Every claim was checked against
+the committed probe files of that commit (`ld370/tests/cms/fixtures/probes/`): the console
+logs, the LOAD MAPs and MODMAPs, and the MODULE records, whose header, image and loader table
+were decoded for this ingest. None of the guest runs was repeated; each document says so in
+`sources:`. All numbers in the four items agree with the records. The text of
+`internals/cms-module-format.md` section 7 was read against the records as well.
+
+Created:
+
+- **`MVS-CMS-0009`** — `LOAD` searches the `GLOBAL TXTLIB`s after the decks: `NOAUTO` is only
+  `FLAG2 X'10'`, `NOLIBE` ends the search, the first library in `GLOBAL` order that holds a
+  name wins.
+- **`MVS-CMS-0010`** — `LOAD` places CSECTs in ESD order on the next doubleword; `REFINFO` is
+  load address minus assembled address, `REFNEG` marks a negative factor.
+- **`MVS-CMS-0011`** — a `WXTRN` name is never searched in a TXTLIB and does not set `UNRES`;
+  a later strong reference voids the weak table entry.
+- **`MVS-CMS-0012`** — pseudo-registers take no image space; a Q-constant is the offset, `CXD`
+  the final cumulative length; a later larger definition enlarges a PR in place and the PRs
+  after it overlap.
+
+Changed: `MVS-CMS-0003`, `0005`, `0007` (`related:` only).
+
+Two points where the inbox note and the cited internals document differ, settled by the
+record, not by choosing a document:
+
+- `internals/cms-module-format.md` section 7 prints `REFINFO FFA000` for the section `O3`
+  (`START X'30000'`). The MODULE record of probe `org/p3` has `FF0000`, which is
+  `X'20000' - X'30000'` modulo 2^24. The inbox note had `FF0000`. `MVS-CMS-0010` names the
+  difference. The wrong value is in the cc370 document and is not a KB conflict.
+- The inbox note wrote `PRHOLD` as a word (`00000018`). The header table of the same
+  document makes it a halfword at +36, and the record has `0018`. `MVS-CMS-0012` has the
+  halfword.
+
+No conflicts raised. `MVS-CMS-0003` ("a MODULE has no relocation data") and the new notes do
+not contradict each other: `REFINFO` is a field of the loader table, which `LOAD` uses to
+place sections, not a relocation list in the MODULE.
+
+Left in the inbox, unchanged (nothing new to check against; the reasons stand):
+
+- `2026-11-06-wally-ispf-dynamic-area-attributes-measured.md` and
+  `2026-11-06-smp4-pts-reject-indicator-restore-reapply-measured.md` — same reasons as in
+  the 2026-11-16 entry.
+- `2026-10-17-eco0004-ieavsy50-pending-measurement.md`,
+  `2026-10-19-smp4-messungen-aus-root-claude-md.md`,
+  `2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` — same reasons as in the
+  2026-11-02 entry.
