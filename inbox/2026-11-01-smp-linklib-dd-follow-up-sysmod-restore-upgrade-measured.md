@@ -1,6 +1,6 @@
 # SMP records the DD name of an element, not the data set: what a later SYSMOD, RESTORE or upgrade does when a product is installed through DD LINKLIB (MVS/CE and TK5 Update 5)
 
-Source: measurement MVS-1415 (and the control runs for an own DD name), 2026-11-01.
+Source: own measurement (and the control runs for an own DD name), 2026-11-01.
 Platform: MVS/CE and TK5 Update 5, own throwaway containers, SMP `HMASMP LVL 04.48` on both.
 Images: `ghcr.io/mvslovers/mvsce:latest` and `ghcr.io/mvslovers/tk5:latest`. The digests below were read
 from the local images after the run, not recorded during it: mvsce
@@ -72,8 +72,8 @@ silently. `SYS1.LINKLIB` had 915 members on MVS/CE and 916 on TK5 at the start.
 
 PTFs (only USERMODs); a real re-link (JCLIN with the linkage editor); several modules or aliases; APPLY of
 the follow-up through `SMPACC` on TK5; a DD rename where the data set name stays the same (does the DELETE
-of the old element delete the module the same job just wrote?). The last one is measured in MVS-1423; add the
-result here.
+of the old element delete the module the same job just wrote?). The last one was measured later: SMP deletes the old module before it copies the new one, so
+the move is safe when the job carries the old DD.
 
 ## Earlier statements this settles
 
