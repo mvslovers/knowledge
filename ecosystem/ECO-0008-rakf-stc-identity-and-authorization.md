@@ -16,7 +16,7 @@ verified_on: 2026-08-14
 verified_platforms: ["TK5"]
 applies_to: [ftpd, httpd, mvsmf, libc370]
 tags: [rakf, racf, security, authorization, acee, racinit, stc, identity, aceeuser, ihaacee, length-prefix]
-related: [ECO-0001, ECO-0007, MVS-VSAM-0002, MVS-SEC-0001, MVS-SEC-0009, MVS-SEC-0010, MVS-SEC-0012, ECO-0020]
+related: [ECO-0001, ECO-0007, MVS-VSAM-0002, MVS-SEC-0001, MVS-SEC-0009, MVS-SEC-0010, MVS-SEC-0012, ECO-0020, MVS-JES2-0005]
 ---
 
 ## Context
@@ -231,12 +231,14 @@ stays 144, and the offsets X'14'/X'15'/X'1D'/X'1E' were checked with cc370.
 `[source: libc370 ihaacee.h, 2.18.0]`
 
 **Only one of the three consumers actually depends on the padding**, and the
-difference is worth keeping straight. IBM's code *moves* the field as a fixed
-eight bytes and would copy whatever is in it:
+difference is worth keeping straight. The two *moves* below take the field as a
+fixed eight bytes and would copy whatever is in it. Only the first is IBM code: the
+HASPSSSM line comes from a third-party modification in that source tree (see
+MVS-JES2-0005; corrected 2026-12-28, it was quoted here as IBM's):
 
 ```
 MVC   ZERO(8,R15),ACEEUSRI     GET USER ID            IEFSMFIE.asm:395
-MVC   RIDUSER(8),ACEEUSRI                             HASPSSSM.asm:9055
+MVC   RIDUSER(8),ACEEUSRI                             HASPSSSM.asm:9055 (not IBM's)
 ```
 
 RAKF *compares* it, and that only matches when the field is blank-padded:

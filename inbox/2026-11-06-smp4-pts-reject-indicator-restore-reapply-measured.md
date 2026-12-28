@@ -23,50 +23,12 @@ outcome were reproduced on TK5 with ZP60014 and ZP60038 and moved to `MVS-SMP-00
 is the part not reproduced (ZMG0003 specifics, MVS/CE, SUP form, the instrument errors); the
 manual quotation (GC28-0673-6) could not be checked, the manual was not at hand.
 
-## The REJECT indicator does not help with unaccepted requisites
+## Ingested 2026-12-28 (see MVS-SMP-0021)
 
-The same RESTORE on fresh MVS/CE ended RC 12 and restored nothing, before anything could be deleted:
-
-```
-HMA3022 ** RESTORE PROCESSING TERMINATED FOR SYSMOD ZP60014 - REASON = MISSING/NOGO REQUISITES:
-HMA3590     --- UY16532 PRE
-HMA3590     --- UY17021 PRE
-HMA3022 ** RESTORE PROCESSING TERMINATED FOR SYSMOD ZP60038 - REASON = MISSING/NOGO REQUISITES:
-HMA3590     --- UY01301 PRE
-HMA3590     --- ZP60014 PRE
-HMA3022 ** RESTORE PROCESSING TERMINATED FOR SYSMOD ZMG0003 - REASON = MISSING/NOGO REQUISITES:
-HMA3590     --- ZP60038 PRE
-```
-
-My reading, not established: RESTORE wants every requisite that is not accepted in the same select list.
-On TK5 those PTFs did not stop it. Measured on MVS/CE so far: accepting the chain makes `RESTORE` of ZMG0003 alone RC 0. Restoring
-the whole chain under `REJECT=NO` on MVS/CE was not measured.
-
-## SUP does not lift this
-
-The maintainer's form: `++VER(Z038) FMID(EBB1102) PRE(UY01301,ZP60014) SUP(ZP60038)`, in our build with
-ZP60038's `++JCLIN` and `++MACUPD(SGIKJ441)` added. Measured 2026-11-05.
-
-`RESTORE SELECT(ZMG0003)`, with step IEBCOPY left out:
-
-| | TK5 | MVS/CE |
-|---|---|---|
-| nothing accepted | RC 12, `ZP60038 SUPED`, `ZP60014 PRE` | RC 12, `ZP60038 SUPED`, `UY01301 PRE`, `ZP60014 PRE` |
-| requisites accepted, ZP60038 not | RC 12, `ZP60038 SUPED` | RC 12, `ZP60038 SUPED` |
-| ZP60038 accepted too | RC 0 | RC 0 |
-| ZP60038 restored before the install | RC 0 | RC 0 |
-
-The message reason is `RESTORE LIST INCOMPLETE`. My reading: a superseded SYSMOD counts like a requisite
-for RESTORE, so applied only, it must be in the list. The three-SYSMOD RESTORE below fits this.
-
-The two forms produce the same module: text 50408 bytes on TK5, 50136 on MVS/CE, 14 CSECTs and 224
-relocations on both, the comparison `EQUAL` with both of its controls firing.
-
-With the JCLIN inside, the SUP form installed RC 0 on a system without ZP60038 (`gone` mode, TK5 and
-MVS/CE). The module in that mode was not read here. The PRE form fails there with `ZP60038 PRE`.
-
-On TK5 under `REJECT=NO`, `RESTORE SELECT(ZMG0003,ZP60014,ZP60038)` of the SUP form behaves as in the table
-further up, and the installed IKJPTGT is line-identical to the PRE form (1576 lines, no difference).
+The MVS/CE `HMA3022` case and the SUP form are recorded in `mvslovers/usermods` (`zmg0003/README.md`,
+`zmg0003/test/results-package.txt`, 4f738a4) and moved to `MVS-SMP-0021`. Not found there, and not
+checked: that the SUP and PRE forms give a line-identical IKJPTGT under `REJECT=NO`, and that the SUP
+form installs RC 0 on a system without ZP60038.
 
 ## Instruments that answered wrongly on the way
 
@@ -85,8 +47,6 @@ further up, and the installed IKJPTGT is line-identical to the PRE form (1576 li
 
 ## Limits
 
-- One run per form and case.
+- One run per case. Raw output of the items above is gone.
 - `REJECT=NO` measured on TK5 only.
-- The combined form, `DEL SYS REJECT` and RESTORE in one job, was not measured; the runs used separate jobs.
-- `EXEC` compared only in the run without ZMG0003, which covers neither form of the usermod.
-- Raw output is in the session scratchpads and will not last.
+- The combined form, `DEL SYS REJECT` and RESTORE in one job, was not measured.

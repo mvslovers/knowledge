@@ -9,7 +9,7 @@ sources:
 verified_on: 2026-10-21
 applies_to: [ftpd, mvsmf, libc370]
 tags: [jes2, node, ownnode, numnode, nje, jesspool, console, tso-status, jes-spool]
-related: [MVS-SEC-0005, MVS-JES2-0002, ECO-0021, ECO-0022]
+related: [MVS-SEC-0005, MVS-JES2-0002, ECO-0021, ECO-0022, ECO-0030]
 ---
 
 ## The claims
@@ -21,7 +21,10 @@ related: [MVS-SEC-0005, MVS-JES2-0002, ECO-0021, ECO-0022]
     `$D JES2`: `JOB(S) NOT FOUND`.
 - **The init decks contain no `OWNNODE`, `NUMNODE` or `NODE` statement** (MVS/CE `SYS1.PARMLIB(JES2PM00)`; TK5
   `SYS1.JES2PARM(JES2PARM)` and `STARTSTD`). TK5 has only a comment line `&NUMNODE &OWNNODE &TGSIZE`; changes
-  there need a cold start. Neither image has NJE38 data sets. `[tested]`
+  there need a cold start. `[tested]`
+  **Correction (2026-12-28):** this bullet used to add "neither image has NJE38 data sets". That is wrong for
+  TK5: it has NJE38 v2.5.0, installed and not started (ECO-0030). `[tested]` (brexx370#328) MVS/CE was not
+  re-measured. NJE38's node name is not a JES2 node name; the statements about JES2 above are unaffected.
 - **What exists instead:** the route name `LOCAL` and the SMF system id in `$HASP373` (`SYS MVSC` on MVS/CE, `SYS TK5R`
   on TK5). TK5 also has DESTIDs RMT01 to RMT04. `[tested]`
 - **No client surface shows a node.** TSO `STATUS <jobname>` prints only

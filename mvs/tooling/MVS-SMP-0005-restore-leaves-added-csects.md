@@ -12,7 +12,7 @@ verified_on: 2026-09-25
 verified_platforms: ["MVS/CE 3.0.0 (mvsdev)"]
 applies_to: [rexx370]
 tags: [smp, smp4, restore, reject, usermod, jclin, lmod, csect, inventory, hma2462, hma2033]
-related: [ECO-0007, MVS-SMP-0004, MVS-SMP-0013, MVS-SMP-0017]
+related: [ECO-0007, MVS-SMP-0004, MVS-SMP-0013, MVS-SMP-0017, MVS-SMP-0021, MVS-SMP-0022]
 ---
 
 ## The claims

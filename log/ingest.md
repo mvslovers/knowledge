@@ -665,3 +665,139 @@ Left in the inbox, unchanged (nothing new to check against; the reasons stand):
   `2026-10-19-smp4-messungen-aus-root-claude-md.md`,
   `2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` — same reasons as in the
   2026-11-02 entry.
+
+## 2026-12-28 — weekly inbox run: SMP and V8 sysgen, JES2 and Wally ISPF, libc370 and SVC 99, multiprocessor and emulators
+
+Sources: 35 new inbox items of 2026-10-22 to 2026-12-27 and the five carried over. Claims were
+checked against the public sources the items cite. No container or guest run was repeated; where
+the inbox note is the only record of a measurement, the document's `sources:` says so. Material
+from private repositories that goes beyond the notes was not taken into the documents.
+
+Created (66):
+
+- **`CF-2026-004`** — Does Wally ISPF's SELECT CMD(%name parm) drop the last parameter character on MVS/CE?
+- **`CF-2026-005`** — Does a ZPF07 stored in the application profile change what PF7 does in a Wally ISPF dialog?
+- **`ECO-0030`** — TK5 Update 5 ships NJE38 2.5.0 installed but not started — check an image with LISTCAT and LNKLST00, not with a dslevel listing
+- **`ECO-0031`** — BREXX/370 NJE38 functions — since 3.0.0 they need SVC 244 (FACILITY SVC244), not an APF-authorized BREXX; earlier builds abend
+- **`ECO-0032`** — BREXX/370 3.1.0 on a system without TSO RECEIVE (Jay Moseley V8) — RECV370 restores the XMIT files from an unlabelled tape, the rest installs as documented
+- **`ECO-0033`** — An unbounded "until ./sysgen.py --CONTINUE" retry turns a permanent error into a CI run that hangs until the 6-hour cancel
+- **`ECO-0040`** — libc370 before 2.26.0 — __fabandon() after an fclose() that abended in CLOSE frees the stream's buffers a second time
+- **`ECO-0041`** — libc370 before 2.27.0 — on two CPUs cthread_create() can free the handle of a thread that ended at once (S43E, SA03, S0C4)
+- **`ECO-0042`** — libc370 2.23.0 to 2.28.0 — pow() with an integral exponent calls log() on every call, which made BREXX/370 real arithmetic about 2.4 times slower
+- **`ECO-0043`** — mbt deploy builds again before it deploys — a toolchain selected through PATH must be in effect for deploy as well as for build
+- **`ECO-0044`** — libc370 does not build with LIBC370_OPT=-O2 — a fixed label inside __asm__ is emitted twice
+- **`ECO-0045`** — There is no NERP below OFTP 1.4 — a sender at 1.3 or 1.2 is never told that a relayed file failed further on
+- **`ECO-0046`** — Below OFTP 1.4 the date and time stamps are YYMMDD and HHMMSS — an EERP cannot be matched on the ten-digit 1.4 time
+- **`ECO-0047`** — Testing OFTPD against Oftp4Net — partner behaviour that makes a session fail or look wrong without an OFTPD defect
+- **`ECO-0048`** — libc370 before 2.30.2 — tmpnam() and tmpfile() start at TMP00001 in every C runtime, and concurrent use in one address space abends S213-04
+- **`MVS-CMS-0013`** — What VM/370 CE's CP expects of the ECPS:VM virtual interval timer assist — real code X'0100', assumed with the CP assist, and a timer word that follows page 0
+- **`MVS-CMS-0014`** — Hercules ECPSVM on VM/370 CE — the timer assist gives no CMS blips, and Hercules runs DSP1 and DSP2 despite CE's free trap unless NOTRAP is set
+- **`MVS-CMS-0015`** — After EVMA's SIO and SIOF exits CP reloads the guest's PSW from PROPSW — a partial assist must store it, or the guest resumes at a stale address
+- **`MVS-CMS-0016`** — If ACCESS is the first CMS command after IPL CMS, the A disk is not accessed
+- **`MVS-DASD-0005`** — Set Sector beyond the last sector of the track is a command reject on a real 3880 or 3830 — Hercules and Ferrite accept it
+- **`MVS-DASD-0006`** — MVS/CE 4.0 and 4.1 catalog management sends Set Sector values beyond the last sector of a 3380
+- **`MVS-HERC-0002`** — A line entered on a Hercules 3215-C console can be lost without MVS ever seeing it — too early for NIP's read, or while MVS is writing
+- **`MVS-HERC-0003`** — Hercules without the fix of 2026-11-14 can raise the PCI of a write CCW twice — JES2 4.0 then loses blocks of 24 print lines
+- **`MVS-HERC-0004`** — Automating tape mounts under Hercules — MVS asks in three forms, and a second devinit of the mounted tape during OPEN abends 137-0C
+- **`MVS-HERC-0005`** — The TK4- JES3 system runs on the Ferrite emulator — paging on 3340-70, data sets on 3375, 3380-E and 3390-2, read-only bases with shadow files
+- **`MVS-HERC-0006`** — Operating the TK4- JES3 system from the console — the IEA101A reply, the warm start, the reader and the writer
+- **`MVS-JCL-0003`** — The name of a temporary data set from SVC 99 is built from date, second and job name — address spaces with one job name collide with error 0210
+- **`MVS-JCL-0004`** — Within one job a temporary data set name is accepted only once per volume — error 4704, and without a volume each further one goes to another volume
+- **`MVS-JCL-0005`** — When no volume has room, SVC 99 for a new temporary data set waits on IEF238D — with S99NOMNT it returns error 0218 at once
+- **`MVS-JCL-0006`** — Two tasks of one address space can both allocate one temporary data set name on VIO — when one frees its DD, the other's next OPEN abends S213-04
+- **`MVS-JCL-0010`** — IEBUPDTE — PARM=NEW without SYSUT1 replaces existing members with ./ ADD; PARM=MOD refuses the ADD (RC 4), and PARM=NEW refuses ./ REPL
+- **`MVS-JCL-0011`** — A line "/* REXX */" in column 1 ends DD * in-stream data — carry an exec with DD DATA,DLM=
+- **`MVS-JES2-0003`** — JES2 4.1 — a program reads initiators and printers only by issuing $DI and $DU,PRTS and parsing the answer from the master trace table
+- **`MVS-JES2-0004`** — JES2 4.1 — on the execution queue JQETYPE holds the job class, and $T changes it there while JCTCLASS keeps the old one
+- **`MVS-JES2-0005`** — JES2 4.1 — the reader blanks JCTUSEID, also for jobs with USER=; the owner is in the internal text
+- **`MVS-LNK-0007`** — dsn(volser) in LNKLST00 needs usermod MS00100 in IEAVNP03 — without it the parenthesis is part of the data set name (IEA327I)
+- **`MVS-LNK-0010`** — An AC(1) job step program from an APF-authorized library is fetched into key-0 storage — in key 8 it abends S0C4 when it stores into itself
+- **`MVS-LNK-0011`** — The storage size of a load module is PDS2STOR, three bytes at offset 10 of its PDS directory user data
+- **`MVS-LNK-0012`** — The 32768th LOAD of one module without a DELETE fails with completion code 906
+- **`MVS-SEC-0014`** — install_rakf.jcl of RAKF 2.0.0 runs on Jay Moseley's V8 unchanged — several steps end RC 12 by design, it replaces V8's JLM0003, and it needs BREXX.CURRENT.RXLIB
+- **`MVS-SEC-0015`** — Under RAKF 2.0.0 a batch job without USER= runs as PROD (RAKF0011I) and cannot update SYS1.PARMLIB (S913); a wrong password stops the job at IEF722I
+- **`MVS-SMP-0018`** — A FUNCTION that requires a usermod which cannot be accepted applies cleanly and fails ACCEPT with RC 12 unless BYPASS(REQ) is given
+- **`MVS-SMP-0019`** — A load module entry exists only in the CDS — DEL LMOD under UCLIN ACDS is HMA2762 and RC 08; the statements after it in the block still run
+- **`MVS-SMP-0020`** — A product installed through DD LINKLIB is written to SYS1.LINKLIB by a later SYSMOD or RESTORE run with the plain SMP procedure — RC 0, the product library untouched
+- **`MVS-SMP-0021`** — RESTORE of a usermod ends RC 12 (HMA3022) while a SYSMOD it requires or supersedes is only applied — accept those first, or restore them in the same list
+- **`MVS-SMP-0022`** — A usermod with a higher REWORK installs over the applied one without RESTORE — REJECT and RECEIVE, then APPLY; LIST CDS does not show the new rework date
+- **`MVS-SMP-0023`** — Jay Moseley's installMVS V8 — MS00100 at REWORK 20230906, ZP60038 at 20190727, ZP60017 without rework, UY16532 applied and not accepted
+- **`MVS-SUP-0004`** — Outstanding replies — the UCM is readable in key 8, the OREs behind UCMRPYQ are not; copy them in key 0
+- **`MVS-SUP-0005`** — SVC 109 — NIP fills the ESR table from IGX000nn modules in SYS1.LPALIB at an IPL with CLPA
+- **`MVS-SUP-0010`** — After a recovered S B14 from the STOW inside CLOSE the DCB is closed and the DD can be unallocated
+- **`MVS-SUP-0011`** — A queue with a single reader still needs the writers' protocol — an unlocked dequeue lost requests on two CPUs
+- **`MVS-SUP-0012`** — Authorizing a load library on TK5 takes an entry in SYS1.PARMLIB(IEAAPF00) and an IPL
+- **`MVS-SUP-0013`** — With a second CPU an ATTACHed subtask can end before its creator has stored ATTACH's results — a one-CPU system never shows it
+- **`MVS-SUP-0014`** — GETMAIN in subpool 0 returned old contents only from a freed area without a whole page — a test with large areas can hide an uninitialised word
+- **`MVS-SUP-0020`** — MVS 3.8j with two CPUs can put both CPUs into the enabled wait with work queued — the lost wakeup, its three shapes and its rate
+- **`MVS-SUP-0021`** — The dispatcher's release of the local lock hands it to a suspended SRB and queues the SRB without signalling any CPU — both CPUs can then wait
+- **`MVS-SUP-0022`** — A NIP SRB runs its last instructions in storage that the task it POSTed gives away — disabled wait 064-09 on a two-CPU IPL
+- **`MVS-SUP-0023`** — MVS/CE nucleus CSECTs at run time are not at their link-map addresses — runtime bases and the words to read at a two-CPU stall
+- **`MVS-SUP-0024`** — Before the SRM's first MPL adjustment a batch job can be swapped out, and the swap-out stays in transit while a READ is open — the job hangs until data arrives
+- **`MVS-TSO-0011`** — Wally ISPF 2.2 — an attribute in the last column of a panel body line is lost when the line has an expand pair; in a dynamic area it is sent
+- **`MVS-TSO-0012`** — Wally ISPF 2.2 — a dynamic area gets its colour row by row, intensity carries across rows, and a shadow variable had no effect
+- **`MVS-TSO-0013`** — Wally ISPF 2.2 — on a 24x80 screen the data stream of one write is cut at 3584 bytes, the rest goes out as nulls
+- **`MVS-TSO-0014`** — Wally ISPF 2.2 — the scroll keys and PF5 reach a SELECT PGM dialog as ZVERB UP, DOWN, LEFT, RIGHT, RFIND, without a command table
+- **`MVS-TSO-0015`** — Wally ISPF 2.2 — a dynamic area fills the screen and returns typed input and cursor position, but only one per panel
+- **`PM-2026-005`** — BREXX/370 3.0.0 was 20 % slower on REXXCPS than V2R5M3 — the C library's pow(), not the interpreter or the compiler
+- **`PM-2026-007`** — Lost print lines on the MVS 3.7 starter system — Hercules raised a PCI twice
+
+Changed, besides `related:` links:
+
+- `MVS-JES2-0001` — "neither image has NJE38 data sets" was wrong for TK5.
+- `MVS-LNK-0006` — the volser form in `LNKLST00` needs usermod `MS00100`.
+- `MVS-SMP-0010` — mbt 3.0.0 writes the predecessor's DDs; the measured upgrade cases added.
+- `ECO-0008` — a `HASPSSSM` line quoted as IBM code belongs to a third-party modification.
+- `ECO-0001`, `CF-2026-001` — new evidence: with the library in the APF list, `AC(1)` carries
+  load, and the entry is not harmless for a module with writable statics. Both stay open.
+- `ECO-0014`, `MVS-JES2-0002`, `MVS-SEC-0011` — one addition each.
+- `MVS-TSO-0009`, `MVS-TSO-0010` — status `disputed`.
+
+Conflicts raised: **`CF-2026-004`** (`SELECT CMD(%name parm)` cut on MVS/CE: reproduced
+2026-11-16, not reproduced 2026-12-15) and **`CF-2026-005`** (whether a stored `ZPF07` changes
+what PF7 does).
+
+Inbox:
+
+| Inbox file | Result | Documents |
+|---|---|---|
+| `2026-10-17-eco0004-ieavsy50-pending-measurement.md` | left unchanged: waits for a measurement on MVS; the new multiprocessor notes do not settle its three points | - |
+| `2026-10-19-smp4-messungen-aus-root-claude-md.md` | left unchanged: the APF volser and orphan claims are still not verifiable | - |
+| `2026-10-20-libc370-215-lazy-grtfile-in-key0-window-s0c4.md` | left unchanged: the two side claims are not measured | - |
+| `2026-10-22-libc370-aclose-double-freemain-after-abended-close-measured.md` | ingested | ECO-0040, MVS-SUP-0010 |
+| `2026-10-26-ufsd-151-two-cpu-queue-loss-apf-start-on-tk5-pds2stor-sizes-measured.md` | ingested, split in three | MVS-SUP-0011, MVS-SUP-0012, MVS-LNK-0010, MVS-LNK-0011 |
+| `2026-10-27-attach-race-2cpu.md` | ingested | MVS-SUP-0013, ECO-0041 |
+| `2026-10-31-tk5-nje38-installed-not-started-brexx-nje-subtask-measured.md` | ingested | ECO-0030, ECO-0031 |
+| `2026-11-01-ms00100-linklst-volser-usermod-smp-prereq-zp60017-unrelated-measured.md` | ingested | MVS-LNK-0007, MVS-SMP-0018 |
+| `2026-11-01-smp-linklib-dd-follow-up-sysmod-restore-upgrade-measured.md` | ingested | MVS-SMP-0020, extends MVS-SMP-0010 |
+| `2026-11-05-brexx-611-rexxcps-libc370-pow-log-measured.md` | ingested | ECO-0042, ECO-0043, ECO-0044, PM-2026-005 |
+| `2026-11-05-oftp-1x-interop-oftp4net-levels-4-2-1-no-nerp-below-14-eerp-time-measured.md` | ingested | ECO-0045, ECO-0046, ECO-0047 |
+| `2026-11-06-smp4-pts-reject-indicator-restore-reapply-measured.md` | partly; trimmed to what is still not checked | MVS-SMP-0021 |
+| `2026-11-06-wally-ispf-dynamic-area-attributes-measured.md` | ingested (carried over until now; sdsf#25 reproduced most of it) | MVS-TSO-0011, MVS-TSO-0012, MVS-TSO-0014, MVS-TSO-0015 |
+| `2026-11-08-wally-ispf-pf5-rfind-zverb-measured.md` | ingested | MVS-TSO-0014 |
+| `2026-11-09-jes2-initiators-printers-only-via-display-commands-measured.md` | ingested | MVS-JES2-0003 |
+| `2026-11-09-ucm-reply-queue-ore-fetch-protected-key0-measured.md` | ingested | MVS-SUP-0004 |
+| `2026-11-09-wally-ispf-dynamic-area-row-colour-and-shadow-measured.md` | ingested | MVS-TSO-0012 |
+| `2026-11-10-esr-svc109-nip-fills-from-lpalib-measured.md` | ingested | MVS-SUP-0005 |
+| `2026-11-10-iebupdte-parm-new-replaces-members-measured.md` | ingested | MVS-JCL-0010 |
+| `2026-11-10-jes2-jqetype-holds-job-class-measured.md` | ingested | MVS-JES2-0004 |
+| `2026-11-10-wally-ispf-screen-datastream-cut-at-3584-bytes-measured.md` | ingested | MVS-TSO-0013 |
+| `2026-11-11-jes2-jctuseid-blank-owner-from-internal-text.md` | ingested | MVS-JES2-0005, corrects ECO-0008 |
+| `2026-11-12-mp-lost-wakeup-local-lock-ssrb-lsmq-mvs38j.md` | ingested | MVS-SUP-0020, MVS-SUP-0021, MVS-SUP-0023 |
+| `2026-11-12-smp4-uclin-acds-del-lmod-hma2762-not-sticky-measured.md` | ingested | MVS-SMP-0019 |
+| `2026-11-14-3215c-console-input-lost-before-893-and-while-mvs-writes-measured.md` | ingested | MVS-HERC-0002 |
+| `2026-11-14-hercules-pci-raised-twice-jes2-40-loses-24-print-lines-measured.md` | ingested | MVS-HERC-0003 |
+| `2026-11-14-jay-moseley-v8-ms00100-rework-uy16532-rec-app-mvsce-ci-hang-cause.md` | ingested | MVS-SMP-0023, ECO-0033 |
+| `2026-11-14-mvs37-38-tape-mount-requests-three-forms-double-devinit-137-0c-measured.md` | ingested | MVS-HERC-0004 |
+| `2026-11-14-postmortem-lost-print-lines-starter-system-pci-raised-twice.md` | ingested | PM-2026-007 |
+| `2026-11-15-rakf-200-and-brexx-310-on-jay-moseley-v8-measured.md` | ingested | MVS-SEC-0014, MVS-SEC-0015, MVS-JCL-0011, MVS-SMP-0022, ECO-0032 |
+| `2026-11-15-vm370-r6-ecps-timer-assist-and-evma-exit-state-measured.md` | ingested | MVS-CMS-0013, MVS-CMS-0014, MVS-CMS-0015 |
+| `2026-11-18-set-sector-out-of-range-command-reject-3880-3830-mvsce41-measured.md` | ingested | MVS-DASD-0005, MVS-DASD-0006 |
+| `2026-11-24-ieavnp05-nipsrbep-exit-in-freed-storage-064-09-measured.md` | ingested | MVS-SUP-0022 |
+| `2026-11-30-tk4-jes3-on-ferrite-3340-paging-3375-shadows-measured.md` | ingested | MVS-HERC-0005, MVS-HERC-0006, MVS-CMS-0016 |
+| `2026-12-17-mvsce-srm-early-swapout-ctc-read-and-nip-lock-window-measured.md` | ingested | MVS-SUP-0024, part in MVS-SUP-0021 |
+| `2026-12-26-32768th-load-without-delete-fails-s906-measured.md` | ingested | MVS-LNK-0012 |
+| `2026-12-26-getmain-subpool-0-returns-old-contents-only-without-a-whole-page-measured.md` | ingested | MVS-SUP-0014 |
+| `2026-12-26-temporary-data-set-name-is-date-second-jobname-equal-jobnames-collide-measured.md` | ingested | MVS-JCL-0003, MVS-JCL-0004 |
+| `2026-12-27-svc99-new-temporary-data-set-without-space-waits-on-ief238d-unless-s99nomnt-measured.md` | ingested | MVS-JCL-0005 |
+| `2026-12-27-two-dds-with-one-temporary-data-set-name-free-one-and-the-other-opens-213-04-measured.md` | ingested | MVS-JCL-0006, ECO-0048 |

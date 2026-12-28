@@ -10,7 +10,7 @@ sources:
 verified_on: 2026-12-01
 applies_to: [cc370, libc370, mbt]
 tags: [vm370, cms, cmslevel, community-edition, spinhawk, image-version, rosspatterson]
-related: [MVS-CMS-0002, MVS-CMS-0003, MVS-CMS-0008]
+related: [MVS-CMS-0002, MVS-CMS-0003, MVS-CMS-0008, MVS-CMS-0013, MVS-CMS-0016]
 ---
 
 ## The claim

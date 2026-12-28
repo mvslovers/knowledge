@@ -11,7 +11,7 @@ verified_on: 2026-11-16
 verified_platforms: ["MVS/CE 3.0.0 (throwaway container)"]
 applies_to: [sdsf]
 tags: [ispf, wally, help, tutorial, zsel, zcont, zup, zhtop, pfkey, zverb, dialog]
-related: [MVS-TSO-0009, MVS-TSO-0010]
+related: [MVS-TSO-0009, MVS-TSO-0010, MVS-TSO-0014]
 ---
 
 ## The claim

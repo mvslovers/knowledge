@@ -46,6 +46,23 @@ documents.
 
 Both are cheap. Prefer resolving by experiment (CLAUDE.md §9).
 
+## Further evidence (added 2026-12-28, not a resolution)
+
+- **A library in the APF list, `AC(1)` module** (mvslovers/ufsd#64): UFSD started from an
+  authorized `STEPLIB` was fetched into subpool 252 key 0 and abended S0C4; removing the
+  APF entry ended the abend. So `AC(1)` does carry load where the library is authorized
+  (`MVS-LNK-0010`). `[tested]`
+- **TK5, both ways, same module** (2026-10-26, throwaway container): without an
+  `IEAAPF00` entry `UFSD007I AUTHORIZED BY SVC (MODULE KEY 8)`, with the entry and an IPL
+  `AUTHORIZED BY LIBRARY (MODULE KEY 0)` (`MVS-SUP-0012`). `[tested]` The list had no
+  UFSD library until it was added.
+- `ECO-0001` calls an `IEAAPF0x` entry harmless. For a build with writable statics that
+  does not hold. UFSD's installation guide now offers the APF route as an option.
+
+Both positions describe a real configuration: B the library that is not in the list, A the
+one that is. Not done: experiment 2 (remove `AC(1)` and start), and reading the lists of
+MVS/CE and TK4-.
+
 ## Status
 
 Open. Blocks benchmark question Q-03, whose premise is position B.

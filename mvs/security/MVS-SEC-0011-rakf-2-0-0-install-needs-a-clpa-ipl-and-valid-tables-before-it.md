@@ -10,7 +10,7 @@ sources:
 verified_on: 2026-10-21
 applies_to: [mvs-docker, libc370, ftpd, httpd, mvsmf]
 tags: [rakf, rakf-2.0.0, trkf200, smp4, clpa, ipl, lpalib, cold-start, jes2, users, profiles, security]
-related: [MVS-SEC-0009, MVS-SEC-0010, MVS-SEC-0012, MVS-SEC-0013, ECO-0007]
+related: [MVS-SEC-0009, MVS-SEC-0010, MVS-SEC-0012, MVS-SEC-0013, ECO-0007, MVS-SEC-0014]
 ---
 
 ## The claims
@@ -19,6 +19,11 @@ related: [MVS-SEC-0009, MVS-SEC-0010, MVS-SEC-0012, MVS-SEC-0013, ECO-0007]
   `[tested]` The container was re-IPLed in place with `CLPA,` added to `IEASYS00`. Per mvs-docker#27, the PLPA built
   by the CLPA IPL persists on the page data set, so later IPLs without CLPA still run the new `ICHSFR00`; the PR
   reverts CLPA after the install. `[attributed to the PR text; not re-measured]`
+- **Between the APPLY and the CLPA IPL the system is inconsistent.** An SMP `LIST` job run right after the
+  install job, without an IPL, abended SE82 (SVC 130, RACHECK): the LPA still holds the old modules, LPALIB
+  RAKF's new ones. After the IPL with CLPA the same job ended RC 00. So take the IPL directly after the
+  install. `[tested]` (Jay Moseley V8, 2026-11-14, one run; log not kept, the note is the
+  record; that the old/new module mix is the cause is `[inferred]`)
 - **Files that change** `[tested]` `[source]`:
   - `ICHSFR00` in `SYS1.LPALIB` (the SAF router);
   - `CJYRCVT` / `ICHSEC00` in the link list, with the class descriptor table including `JESSPOOL`

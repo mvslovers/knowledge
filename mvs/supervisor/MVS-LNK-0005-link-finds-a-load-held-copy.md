@@ -11,7 +11,7 @@ verified_on: 2026-10-19
 verified_platforms: ["TK5 Update 5 container and MVS/CE container (RESP)", "TK5 Update 5 container, Hercules a7423980 (HTTPD RESIDENT=YES)", "an MVS 3.8j system (JPQ walk, 2026-10-14)"]
 applies_to: [httpd, mvsmf, libc370]
 tags: [link, load, delete, use-count, job-pack-area, contents-supervisor, resident, rent, reus, program-fetch, httpd, erret]
-related: [MVS-LNK-0002, MVS-LNK-0003, MVS-LNK-0004]
+related: [MVS-LNK-0002, MVS-LNK-0003, MVS-LNK-0004, MVS-LNK-0012]
 ---
 
 ## The claims

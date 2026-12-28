@@ -9,7 +9,7 @@ sources:
 verified_on: 2026-10-20
 applies_to: [ufsd, libc370, mbt]
 tags: [test, ferror, fgets, read-error, dcb-override, jfcb, rdjfcb, dynalloc, temporary-data-set, bsam, wrong-length-block, tstufsio]
-related: []
+related: [MVS-JCL-0003]
 ---
 
 ## The problem
@@ -64,3 +64,7 @@ The source of the data set name and volume for a **second** SVC 99 allocation: t
 uses the JFCB route above. Other routes to a temporary data set (for example by `&&name`)
 and the behaviour of `fclose(stdin)` followed by `freopen()` on it were reported in the
 inbox note but not verified at ingest, and are not claimed here.
+
+How MVS builds the name of a temporary data set (date, second, job name, the name
+given) is in **MVS-JCL-0003**. Whether a later `&&name` request misses the first data
+set for that reason was not measured. `[inferred]`

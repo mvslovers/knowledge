@@ -10,7 +10,7 @@ verified_on: 2026-11-05
 verified_platforms: ["TK5 throwaway container", "MVS/CE throwaway container"]
 applies_to: [brexx370, rexx370]
 tags: [getmain, freemain, subpool-1, s0c4, page-translation, freed-storage, ikjct441, envblock, owner, tcb]
-related: [MVS-TSO-0006, MVS-SUP-0002]
+related: [MVS-TSO-0006, MVS-SUP-0002, MVS-SUP-0014]
 ---
 
 ## The claim

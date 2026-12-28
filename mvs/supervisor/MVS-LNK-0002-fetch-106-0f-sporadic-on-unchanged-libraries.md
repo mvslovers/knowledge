@@ -12,7 +12,7 @@ verified_on: 2026-10-19
 verified_platforms: ["TK5 Update 5 systems on Hercules 4.9.1.0-SDL (the TK5 bundle) and on 4.10.0.11774-SDL-DEV-g59d8981c", "MVS/CE 3.0.0 system on 4.10.0.11774-SDL-DEV-g59d8981c", "TK5 and MVS/CE containers (mvs-docker), Hercules 4.10.0.11783-SDL-DEV-ga7423980"]
 applies_to: [httpd, mvsmf, brexx370]
 tags: [iea703i, abend106, program-fetch, iewfetch, hercules, channel-program, pci, probe, wrong-image, tk5, mvsce]
-related: [MVS-LNK-0001, MVS-LNK-0003, MVS-LNK-0004, MVS-LNK-0005]
+related: [MVS-LNK-0001, MVS-LNK-0003, MVS-LNK-0004, MVS-LNK-0005, MVS-HERC-0003]
 ---
 
 ## The claims
