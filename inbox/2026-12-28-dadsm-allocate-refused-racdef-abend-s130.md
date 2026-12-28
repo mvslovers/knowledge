@@ -1,8 +1,15 @@
-# DADSM Allocate: a RACDEF return code of 8 or 4 ends in abend S130
+# DADSM Allocate: a RACDEF return code of 8 or 4 ends in abend S130 on TK5
 
 Creating a new data set can end in abend S130 instead of a clean refusal.
 DADSM Allocate (SVC 32) leaves through its common exit after the RACDEF and
 releases a reserve it never took.
+
+The common rule: on both systems measured, a new data set whose authority check
+answers 8 or 4 is not created. They differ in how the create fails, with abend
+S130 on TK5 and with an ordinary allocation error on MVS/CE. `[tested]`
+That DADSM Allocate takes any RACDEF return code other than 0 as a failure, and
+that its service level decides between abend and error, is concluded from these
+runs and the disassembly below. `[inferred]`
 
 Platform: MVS 3.8j. Measured on 2026-12-28 in disposable TK5 (Update 6) and
 MVS/CE containers under Hercules, with RAKF. Not checked on any other system.
@@ -68,8 +75,8 @@ R1 = `X'80130000'`. The address space at the break was not checked. `[tested]`
 
 ## RACDEF return code 4 (no profile covers the name)
 
-With the `DATASET *` profiles removed from `SYS1.SECURE.CNTL(PROFILES)` and
-reloaded, creating a name that no profile covers also abends S130, for HERC03
+With the `DATASET *` profiles in `SYS1.SECURE.CNTL(PROFILES)` replaced by one
+generic profile per qualifier in use, and reloaded, creating a name that no profile covers also abends S130, for HERC03
 and for the administrator HERC01. RAKF writes `RAKF0008` and `RAKF000B`. A name
 under the user's own qualifier was created normally. `[tested]`
 
@@ -82,13 +89,31 @@ under the user's own qualifier was created normally. `[tested]`
 A system whose profiles include `DATASET *`, as the shipped set does, has no
 uncovered name.
 
-## MVS/CE behaves differently
+## MVS/CE does not abend, but does not create either
 
-The same kind of request on MVS/CE (user MVSCE02, a name under `IBMUSER`,
-allocated through SVC 99, three attempts) produced `RAKF0005`/`RAKF000A` and an
-ordinary allocation error, with no abend. `[tested]`
+Return code 8: the same kind of request on MVS/CE (user MVSCE02, a name under
+`IBMUSER`, allocated through SVC 99, three attempts) produced
+`RAKF0005`/`RAKF000A` and an ordinary allocation error, with no abend.
+`[tested]`
 
-Not measured on MVS/CE: a batch job, and return code 4.
+Return code 4: with the profile set changed as above, a name that no profile
+covers (RACHECK for it answered 4) was not created either, and nothing abended
+`[tested]`:
+
+- through SVC 99, for the administrator IBMUSER and for MVSCE02: the ordinary
+  allocation error;
+- in a batch job of IBMUSER, `EXEC PGM=IEFBR14` with `DISP=(NEW,CATLG)`:
+  `RAKF000B`, then `IEF719I ... DATA SET PREVIOUSLY DEFINED`, and the step was
+  not executed.
+
+`IEF719I` misleads whoever looks for the cause: the name had not been used
+before in that freshly started container. The `RAKF000B` lines ahead of the
+message point to the profiles.
+
+A name under the user's own qualifier was created normally without a profile.
+`[tested]`
+
+Not measured on MVS/CE: a batch job with return code 8.
 
 The two systems carry DADSM at different service levels
 (`AMBLIST LISTIDR`, `SYS1.LPALIB`, load module `IGG0325A`) `[tested]`:
@@ -104,13 +129,31 @@ this difference. The MVS/CE modules were not disassembled or traced.
 
 ## What a program can do
 
-Check ALTER authority on the new data set name, under the requesting user's
-ACEE, before allocating, and report a refusal without calling allocation. With
-such a check, refused creates on TK5 returned an ordinary error and did not
-abend (20 in a row). `[tested]`
+Ask for ALTER authority on the new data set name, under the requesting user's
+ACEE, before allocating, and **allocate on return code 0 only**. Report every
+other answer as a refusal without calling allocation. A check that treats
+return code 4 as permitted still runs into the failure above for every name no
+profile covers. `[inferred]`
 
-The check does not help with return code 4: that is not a refusal, so the
-program goes on to allocate. `[inferred]`
+With such a check, refused creates on TK5 returned an ordinary error and did
+not abend, for return code 8 and for return code 4 (20 in a row each).
+`[tested]`
+
+Requiring 0 refused no create that had worked before in the cases measured:
+with return code 4 nothing was created on either system, through SVC 99 on both
+and in a batch job on MVS/CE. `[tested]`
+
+RAKF answers 0 without a profile in two cases that must keep working:
+
+- names under the caller's own user ID `[source: RAKF ICHSFR00, ENTYCHCK]`;
+  such a data set was created on TK5 and on MVS/CE with no profile covering it
+  `[tested]`
+- temporary data set names (`SYSnnnnn.Tnnnnnn.RAnnn...`)
+  `[source: RAKF ICHSFR00, label ENTYTEMP]`; RACHECK for one answered 0 on
+  MVS/CE `[tested]`
+
+RACHECK, which such a check uses, and RACDEF, which DADSM issues, are answered
+by the same RAKF routine, `ENTYCHCK`. `[source: RAKF ICHSFR00]`
 
 ## Sources
 
