@@ -13,7 +13,7 @@ verified_on: 2026-10-21
 verified_platforms: ["MVS/CE (3.0.0)", "TK5 Update 5"]
 applies_to: [ufsd, ftpd, httpd, mbt]
 tags: [smp, smp4, uclin, delby, tombstone, del-sysmod, hma2532, hma2560, hma2293, hma2550, resetrc, free-id, inventory]
-related: [ECO-0007, MVS-SMP-0006, MVS-SMP-0008, MVS-SMP-0013, MVS-SMP-0014]
+related: [ECO-0007, MVS-SMP-0006, MVS-SMP-0008, MVS-SMP-0013, MVS-SMP-0014, MVS-SMP-0019]
 ---
 
 ## The claims

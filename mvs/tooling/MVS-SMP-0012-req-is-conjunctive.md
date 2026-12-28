@@ -9,7 +9,7 @@ verified_on: 2026-09-14
 verified_platforms: ["MVS/CE (3.0.0)"]
 applies_to: [mbt, ufsd, httpd, mvsmf]
 tags: [smp, smp4, req, pre, requisite, conjunctive, apply-check, hma3022, hma3590, hma3971, version-floor]
-related: [MVS-SMP-0001]
+related: [MVS-SMP-0001, MVS-SMP-0018]
 ---
 
 ## The claim

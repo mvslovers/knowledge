@@ -1,7 +1,7 @@
 ---
 id: MVS-TSO-0009
 title: Wally ISPF 2.2.000 — ZPFnn is stored per application ID and PFK() in a panel returns only the default keys
-status: tested
+status: disputed
 platform: [mvs38j]
 sources:
   - "Reproduced 2026-11-16 in a throwaway MVS/CE 3.0.0 container over TN3270 with mbt's TSO test driver (`mbt test --tso`), user IBMUSER, Wally ISPF V2.2.000, primary option 6. CLISTs ran `ISPEXEC VGET (ZPF01 ZPF07 ZPF13) PROFILE`, `ISPEXEC VPUT (ZPF07) PROFILE` and `ISPEXEC SELECT CMD(name) NEWAPPL(ISF)` and wrote what they read to a file; panel ZZE2 (own command field ZZCMD, `)INIT &KUP = PFK(UP)` and the same for HELP, END, LEFT, `)PROC &ZZPFK = .PFKEY`) was displayed in a CLIST loop"
@@ -11,10 +11,13 @@ verified_on: 2026-11-16
 verified_platforms: ["MVS/CE 3.0.0 (throwaway container)"]
 applies_to: [sdsf]
 tags: [ispf, wally, pf-keys, zpf, pfk, vget, vput, profile, applid, newappl, keys, dialog]
-related: [MVS-TSO-0008, MVS-TSO-0010]
+related: [MVS-TSO-0008, MVS-TSO-0010, MVS-TSO-0014, CF-2026-005]
 ---
 
 ## The claim
+
+**One point is disputed, see [[CF-2026-005]]:** whether a stored `ZPF07` changes what PF7
+does in a dialog. The storage per application and `PFK()` are not disputed.
 
 In Wally ISPF V2.2.000 the key settings `ZPF01`...`ZPF24` are part of the
 **profile of an application ID**. A dialog started with `NEWAPPL(ISF)` has its

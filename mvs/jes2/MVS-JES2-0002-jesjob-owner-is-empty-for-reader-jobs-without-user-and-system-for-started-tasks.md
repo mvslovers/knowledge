@@ -10,7 +10,7 @@ sources:
 verified_on: 2026-10-21
 applies_to: [libc370, ftpd, mvsmf]
 tags: [jes2, jesjob, owner, jctuseid, started-task, reader, jesspool, jes-spool]
-related: [MVS-SEC-0006, MVS-SEC-0008, MVS-JES2-0001, ECO-0021, ECO-0022]
+related: [MVS-SEC-0006, MVS-SEC-0008, MVS-JES2-0001, MVS-JES2-0005, ECO-0021, ECO-0022]
 ---
 
 ## The claims
@@ -24,6 +24,8 @@ related: [MVS-SEC-0006, MVS-SEC-0008, MVS-JES2-0001, ECO-0021, ECO-0022]
 - **Every started task has the owner `SYSTEM`** (strlen 6): HTTPD, FTPD, UFSD, NET, INIT, TSO, RAKFPROF and others,
   also those started under their own RAKF user. `[tested]` `[source: jesjob.c: JCTSTCJB -> strcpy(owner, "SYSTEM")]`
   A TSO user's own job gets its job name as owner (`JCTTSUJB`). `[source]`
+- The owner of a batch job with `USER=` does not come from `JCTUSEID`: JES2 leaves that field blank also then,
+  and `jesjob()` takes `USER=` from the internal text (MVS-JES2-0005). `[tested]`
 - JES2 and MSTR themselves are not in the queue: 77 entries listed, none of them JES2 or MSTR. `[tested]`
 - Consequences for a JESSPOOL entity built as `<owner>.<jobname>.<jobid>`: `[inferred]`
   - an empty owner gives an entity that starts with `.` and is caught only by a `*` or `.*` profile (MVS-SEC-0006);

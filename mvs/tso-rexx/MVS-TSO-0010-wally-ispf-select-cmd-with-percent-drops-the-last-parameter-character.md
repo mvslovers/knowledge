@@ -1,7 +1,7 @@
 ---
 id: MVS-TSO-0010
 title: Wally ISPF 2.2.000 — ISPEXEC SELECT CMD(%name parm) drops the last character of the parameters
-status: tested
+status: disputed
 platform: [mvs38j]
 sources:
   - "Reproduced 2026-11-16 in a throwaway MVS/CE 3.0.0 container over TN3270 with mbt's TSO test driver (`mbt test --tso`), user IBMUSER, Wally ISPF V2.2.000, primary option 6. CLIST ZZECHO (`PROC 1 P`, then writes `ECHO <&P>` to a file) was called from another CLIST by four `ISPEXEC SELECT CMD(...)` lines; the file was read back through the z/OSMF REST data-set interface"
@@ -10,10 +10,13 @@ verified_on: 2026-11-16
 verified_platforms: ["MVS/CE 3.0.0 (throwaway container)"]
 applies_to: [sdsf]
 tags: [ispf, wally, ispexec, select, cmd, clist, parameter, off-by-one, percent]
-related: [MVS-TSO-0008, MVS-TSO-0009]
+related: [MVS-TSO-0008, MVS-TSO-0009, CF-2026-004]
 ---
 
 ## The claim
+
+**Disputed for MVS/CE, see [[CF-2026-004]]:** runs of 2026-12-15 reproduced the cut on
+TK5 and not on MVS/CE.
 
 `ISPEXEC SELECT CMD(%name parm)` hands the CLIST `name` its parameter string
 **without the last character**. A blank before the closing parenthesis, or leaving

@@ -11,7 +11,7 @@ sources:
 verified_on: 2026-10-18
 applies_to: [mbt, oftpd]
 tags: [hercules, web-console, http, cgi-bin, api, syslog, hhc00013i, operator-command, console, devices, tn3270, msgcount, wto, display-active]
-related: [MVS-TSO-0004]
+related: [MVS-TSO-0004, MVS-HERC-0002, MVS-HERC-0004]
 ---
 
 ## Where it is

@@ -10,7 +10,7 @@ sources:
 verified_on: 2026-07-27
 applies_to: [libc370, ufsd, httpd, mvsmf, nsf370]
 tags: [apf, authorization, svc244, portability]
-related: [CF-2026-001, ECO-0007, ECO-0008, MVS-SEC-0012]
+related: [CF-2026-001, ECO-0007, ECO-0008, MVS-SEC-0012, MVS-LNK-0010, MVS-SUP-0012]
 ---
 
 > **Disputed — see `CF-2026-001`** (does any `AC(1)` in our builds carry load?).
@@ -79,7 +79,8 @@ No `IEAAPFxx` change and no IPL are required.
   some target system does authorize the library — see `CF-2026-001`.
 - Documentation and community material must not tell users to add libraries to
   `IEAAPF0x`. That instruction would be harmless but would misdescribe how the
-  system actually works.
+  system actually works. *Challenged:* for an `AC(1)` module with writable statics the
+  entry is not harmless, see `MVS-LNK-0010` and the added evidence in `CF-2026-001`.
 
 ## To promote this to `tested`
 

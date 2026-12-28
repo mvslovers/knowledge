@@ -10,7 +10,7 @@ sources:
 verified_on: 2026-10-21
 applies_to: [ftpd, httpd, libc370]
 tags: [rakf, rakf-2.0.0, stc, started-task, svc244, facility, users, group, upgrade, security]
-related: [MVS-SEC-0010, MVS-SEC-0011, ECO-0001, ECO-0008, ECO-0020]
+related: [MVS-SEC-0010, MVS-SEC-0011, ECO-0001, ECO-0008, ECO-0020, MVS-SEC-0015]
 ---
 
 ## The claims

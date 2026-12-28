@@ -10,7 +10,7 @@ verified_on: 2026-11-09
 verified_platforms: ["TK5 Update 5 throwaway container"]
 applies_to: [rexx370]
 tags: [smp, smp4, restore, reject, purge, uclin, pts, smppts, system-entry, hma4012, hma2391, usermod]
-related: [MVS-SMP-0005, MVS-SMP-0013]
+related: [MVS-SMP-0005, MVS-SMP-0013, MVS-SMP-0021, MVS-SMP-0022]
 ---
 
 ## The claims

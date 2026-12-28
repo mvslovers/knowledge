@@ -12,7 +12,7 @@ verified_on: 2026-10-19
 verified_platforms: ["TK5 Update 5 and MVS/CE 3.0.0 (LOAD, probe LDLP)", "TK5 Update 5 container and MVS/CE container (LINK, probe RESP)"]
 applies_to: [httpd, libc370]
 tags: [erret, load, link, svc6, iea703i, abend106, abend806, completion-code, reason-code, libc370, linkx, loadx]
-related: [MVS-LNK-0002, MVS-LNK-0003, MVS-LNK-0005]
+related: [MVS-LNK-0002, MVS-LNK-0003, MVS-LNK-0005, MVS-LNK-0012]
 ---
 
 ## The claims
